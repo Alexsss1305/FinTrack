@@ -1,0 +1,376 @@
+/* ==========================================================================
+   FinTrack · Página de inicio (landing) animada con el scroll
+   Usa las variables de css/estilos.css (colores, fuente, botones).
+
+   Por defecto todo se ve en su estado final (sin JavaScript o con
+   "reducir movimiento"). La clase .anim en <html> activa las escenas largas
+   con contenido fijo (sticky) que js/landing.js anima según el scroll.
+
+   1. Base y cabecera   2. Moneda   3. Inicio   4. Pantalla dividida
+   5. Portal   6. Meta y contador   7. Selector y cajón   8. Cierre
+   9. Responsive
+   ========================================================================== */
+
+/* 1. BASE Y CABECERA ------------------------------------------------------ */
+html { scroll-behavior: smooth; }
+html.anim { scroll-behavior: auto; }   /* el scroll suave interfiere con las escenas */
+.landing { background: var(--bg); overflow-x: hidden; }
+.landing h2 { font-size: clamp(28px, 4vw, 44px); font-weight: 800; letter-spacing: -.03em; }
+.landing .muted { font-size: 16px; }
+.kicker {
+    display: inline-block; margin-bottom: 14px;
+    font-size: 12.5px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--accent-text);
+}
+
+.skip-link {
+    position: absolute; left: 12px; top: -60px; z-index: 100;
+    padding: 10px 16px; border-radius: 10px; background: var(--accent); color: #fff; font-weight: 700;
+}
+.skip-link:focus { top: 12px; }
+
+.land-header {
+    position: sticky; top: 0; z-index: 50;
+    display: flex; align-items: center; gap: 24px;
+    padding: 14px clamp(16px, 4vw, 48px);
+    background: rgba(30, 33, 37, .82);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line-2);
+}
+.land-nav { display: flex; gap: 6px; margin: 0 auto; }
+.land-nav a {
+    padding: 8px 14px; border-radius: 10px;
+    color: var(--ink-2); font-weight: 600; font-size: 14.5px;
+}
+.land-nav a:hover { background: var(--surface-2); color: var(--ink); text-decoration: none; }
+.land-actions { display: flex; align-items: center; gap: 12px; margin-left: auto; }
+
+.scene-copy { max-width: 560px; }
+.scene-copy.center { margin: 0 auto; text-align: center; }
+.scene-copy h2 + .muted { margin-top: 10px; }
+
+/* 2. MONEDA (estilo común) ------------------------------------------------- */
+.guide-coin, .coin3d-face, .i-dot {
+    border-radius: 50%;
+    background:
+        radial-gradient(circle at 32% 28%, #fff4c8 0 8%, transparent 30%),
+        radial-gradient(circle, #f6cf63 0 58%, #e0a92c 60% 68%, #f3c652 70% 100%);
+    box-shadow: inset 0 -3px 0 rgba(120, 78, 0, .35), 0 6px 18px rgba(0, 0, 0, .35);
+}
+.coin-face, .coin3d-face {
+    display: grid; place-items: center;
+    color: #8a5a00; font-weight: 800;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, .45);
+}
+
+/* Objeto guía: oculto hasta que JS lo coloca sobre el punto de la "i" */
+.guide-coin {
+    position: fixed; left: 0; top: 0; z-index: 45;
+    width: 44px; height: 44px;
+    display: none; pointer-events: none;
+    will-change: transform, opacity;
+    transition: opacity .3s ease;
+}
+.guide-coin .coin-face { width: 100%; height: 100%; font-size: .5em; }
+html.anim .guide-coin { display: block; }
+.guide-coin.is-hidden { opacity: 0; }
+
+/* 3. INICIO: letra-objeto ------------------------------------------------- */
+.hero {
+    min-height: calc(100vh - 69px);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center;
+    padding: 60px 20px 40px;
+    background:
+        radial-gradient(ellipse 60% 50% at 50% 38%, rgba(16, 140, 128, .16), transparent 70%),
+        var(--bg);
+}
+.wordmark {
+    font-size: clamp(64px, 13vw, 170px);
+    font-weight: 700; letter-spacing: -.055em; line-height: 1;
+    color: var(--ink);
+}
+.wordmark b { font-weight: 800; color: var(--accent-text); }
+
+/* La "i" se dibuja con CSS: el palo y, en lugar del punto, una moneda */
+.i-letter { position: relative; display: inline-block; width: .21em; height: .74em; margin: 0 .035em; }
+.i-stem { position: absolute; left: .045em; bottom: 0; width: .125em; height: .53em; border-radius: .02em; background: currentColor; }
+.i-dot { position: absolute; left: -.005em; bottom: .6em; width: .22em; height: .22em; }
+html.guide-ready .i-dot { visibility: hidden; }   /* la moneda guía ocupa su lugar */
+
+.hero-title { margin-top: 26px; font-size: clamp(22px, 2.6vw, 30px); font-weight: 800; letter-spacing: -.02em; }
+.hero-text { margin-top: 12px; max-width: 560px; color: var(--muted); font-size: 17px; }
+.hero-buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 30px; }
+.hero-buttons .btn { height: 48px; padding: 0 22px; font-size: 15px; }
+
+.scroll-hint {
+    display: flex; flex-direction: column; align-items: center; gap: 10px;
+    margin-top: 48px; color: var(--muted); font-size: 13px; font-weight: 600;
+}
+.scroll-hint span {
+    width: 24px; height: 38px; border: 2px solid var(--line); border-radius: 14px; position: relative;
+}
+.scroll-hint span::after {
+    content: ""; position: absolute; left: 50%; top: 7px;
+    width: 4px; height: 8px; margin-left: -2px; border-radius: 2px; background: var(--accent-text);
+    animation: rueda 1.6s ease-in-out infinite;
+}
+@keyframes rueda { 0%, 100% { transform: translateY(0); opacity: 1; } 60% { transform: translateY(12px); opacity: 0; } }
+
+/* Escenas: por defecto altura normal; con .anim se alargan y su contenido queda fijo */
+.scene { position: relative; }
+.scene-sticky { padding: 80px clamp(16px, 5vw, 64px); }
+html.anim .scene-split  { height: 420vh; }
+html.anim .scene-portal { height: 320vh; }
+html.anim .scene-goal   { height: 340vh; }
+html.anim .scene-sticky {
+    position: sticky; top: 0;
+    height: 100vh; overflow: hidden;
+    padding-top: 90px; padding-bottom: 40px;
+}
+
+/* 4. PANTALLA DIVIDIDA + GIRO REALISTA -------------------------------------- */
+.split { display: flex; flex-direction: column; gap: 28px; }
+.split-top { display: flex; flex-direction: column; gap: 22px; }
+html.anim .split-top { flex: 1 1 50%; justify-content: space-between; min-height: 0; }
+html.anim .split-bottom { flex: 1 1 50%; display: flex; align-items: center; min-height: 0; }
+
+.track { position: relative; height: 150px; perspective: 700px; }
+.track-line {
+    position: absolute; left: 0; right: 0; bottom: 18px; height: 3px;
+    background: repeating-linear-gradient(90deg, var(--line) 0 18px, transparent 18px 30px);
+}
+.track-meter { position: absolute; right: 0; top: 0; color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+.track-meter b { color: var(--ink); }
+
+/* Moneda 3D: varias capas apiladas en Z dan el grosor del canto */
+.coin3d {
+    --d: 104px;
+    position: absolute; left: 0; bottom: 20px;
+    width: var(--d); height: var(--d);
+    transform-style: preserve-3d;
+    transform: rotateY(-28deg);
+    will-change: transform;
+}
+.coin3d-layer, .coin3d-face { position: absolute; inset: 0; border-radius: 50%; }
+.coin3d-layer { background: repeating-conic-gradient(#b8831c 0 4deg, #d9a43a 4deg 8deg); }
+.coin3d-layer:nth-child(1) { transform: translateZ(-6px); }
+.coin3d-layer:nth-child(2) { transform: translateZ(-4px); }
+.coin3d-layer:nth-child(3) { transform: translateZ(-2px); }
+.coin3d-layer:nth-child(4) { transform: translateZ(0); }
+.coin3d-layer:nth-child(5) { transform: translateZ(2px); }
+.coin3d-layer:nth-child(6) { transform: translateZ(4px); }
+.coin3d-layer:nth-child(7) { transform: translateZ(5px); }
+.coin3d-face { transform: translateZ(6px); font-size: 48px; }
+.coin3d-face::before {   /* aro interior grabado */
+    content: ""; position: absolute; inset: 9px; border-radius: 50%;
+    border: 2px dashed rgba(138, 90, 0, .45);
+}
+
+.strip {
+    list-style: none; margin: 0; padding: 0;
+    display: flex; gap: 20px;
+    overflow-x: auto; padding-bottom: 12px;          /* sin animación: se desliza a mano */
+}
+html.anim .strip { overflow: visible; padding-bottom: 0; will-change: transform; }
+.strip-card {
+    flex: 0 0 min(330px, 78vw);
+    display: flex; flex-direction: column; gap: 10px;
+    padding: 26px; border-radius: var(--radius);
+    background: var(--surface); border: 1px solid var(--line-2);
+    box-shadow: var(--shadow);
+}
+.strip-num { font-size: 13px; font-weight: 800; color: var(--muted); font-variant-numeric: tabular-nums; }
+.strip-icon {
+    display: grid; place-items: center; width: 46px; height: 46px; border-radius: 13px;
+    background: var(--accent-soft); color: var(--accent-text);
+}
+.strip-card h3 { font-size: 20px; font-weight: 800; }
+.strip-card p { color: var(--ink-2); }
+
+/* 5. PORTAL ----------------------------------------------------------------- */
+.portal { display: grid; }
+.portal-outside, .portal-inside {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 30px;
+}
+.portal-inside { margin-top: 60px; }
+.piggy { width: min(440px, 76vw); height: auto; transform-origin: 50% 23.5%; will-change: transform; }
+.portal-dark { display: none; }
+
+html.anim .portal-outside, html.anim .portal-inside {
+    position: absolute; inset: 90px clamp(16px, 5vw, 64px) 40px; margin: 0;
+}
+html.anim .portal-inside { opacity: 0; visibility: hidden; }
+html.anim .portal-dark { display: block; position: absolute; inset: 0; background: #050607; opacity: 0; pointer-events: none; }
+
+.mini-dash {
+    width: min(760px, 100%);
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px;
+    padding: 18px; border-radius: 22px;
+    background: var(--surface); border: 1px solid var(--line-2); box-shadow: var(--shadow-lg);
+}
+.mini-dash .kpi { padding: 14px; border-radius: 14px; background: var(--surface-2); }
+.mini-dash .kpi span { display: block; font-size: 12px; color: var(--muted); font-weight: 600; }
+.mini-dash .kpi strong { font-size: 19px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.mini-dash .kpi-income strong { color: var(--income-ink); }
+.mini-dash .kpi-expense strong { color: var(--expense-ink); }
+.mini-dash .kpi-savings strong { color: var(--savings-ink); }
+.mini-bars {
+    grid-column: 1 / -1; height: 150px;
+    display: flex; align-items: flex-end; justify-content: space-around; gap: 10px;
+    padding: 14px 10px 0; border-top: 1px solid var(--line-2);
+}
+.mini-bars span { flex: 1; height: 100%; display: flex; align-items: flex-end; justify-content: center; gap: 5px; }
+.mini-bars i { width: min(22px, 40%); border-radius: 6px 6px 2px 2px; }
+.bar-in { background: var(--income); }
+.bar-out { background: var(--expense); }
+
+/* 6. META: construcción progresiva + contador ------------------------------- */
+.goal { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(24px, 6vw, 90px); }
+.goal-stack { position: relative; height: 430px; width: 100%; max-width: 420px; justify-self: center; }
+.stack-coin {
+    --step: 30px;
+    position: absolute; left: 12%; bottom: calc((var(--i) - 1) * var(--step));
+    width: 150px; height: 40px; border-radius: 50%;
+    background: linear-gradient(#e7b13e, #b57f15);
+    box-shadow: 0 3px 0 #8a5d0b, 0 8px 14px rgba(0, 0, 0, .3);
+    transition: transform .35s cubic-bezier(.2, .9, .3, 1.3), opacity .25s ease;
+}
+.stack-coin::before {   /* cara superior de la moneda */
+    content: ""; position: absolute; inset: 2px 4px 9px; border-radius: 50%;
+    background: radial-gradient(circle at 40% 35%, #fff1bf, #f2c14e 45%, #d9a136);
+}
+.stack-detail {
+    position: absolute; left: calc(100% + 18px); top: 50%;
+    transform: translateY(-50%);
+    white-space: nowrap; font-size: 13px; font-weight: 700; color: var(--ink-2);
+    transition: opacity .3s ease, transform .3s ease;
+}
+.stack-detail::before {
+    content: ""; display: inline-block; width: 22px; height: 1px; margin-right: 8px;
+    vertical-align: middle; background: var(--line);
+}
+html.anim .stack-coin { opacity: 0; transform: translateY(-60px); }
+html.anim .stack-coin.built { opacity: 1; transform: none; }
+html.anim .stack-detail { opacity: 0; transform: translate(-8px, -50%); }
+html.anim .stack-coin.detailed .stack-detail { opacity: 1; transform: translateY(-50%); }
+
+.counter { display: flex; align-items: baseline; gap: 14px; margin-top: 26px; }
+.counter-value {
+    font-size: clamp(72px, 10vw, 120px); font-weight: 800; line-height: .9; letter-spacing: -.05em;
+    color: var(--accent-text); font-variant-numeric: tabular-nums; min-width: 1.3ch;
+}
+.counter-label { font-size: 18px; font-weight: 700; color: var(--muted); }
+.counter-amount { margin: 6px 0 12px; color: var(--muted); }
+.counter-amount b { color: var(--ink); font-size: 20px; font-variant-numeric: tabular-nums; }
+.goal-info .progress { max-width: 420px; }
+
+.milestones { list-style: none; margin: 26px 0 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.milestones li { display: flex; align-items: center; gap: 12px; color: var(--muted); transition: color .3s ease; }
+.milestone-dot {
+    display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%;
+    border: 2px solid var(--line); color: transparent;
+    transition: background .3s ease, border-color .3s ease, color .3s ease, transform .3s ease;
+}
+.milestones li.reached { color: var(--ink); }
+.milestones li.reached .milestone-dot { background: var(--accent); border-color: var(--accent); color: #fff; }
+.milestones li.just-reached .milestone-dot { transform: scale(1.25); }
+
+/* 7. SELECTOR Y CAJÓN ------------------------------------------------------- */
+.selector { padding: 110px clamp(16px, 5vw, 64px) 90px; }
+.blocks {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px;
+    max-width: 880px; margin: 44px auto 0;
+}
+.block {
+    position: relative; aspect-ratio: 2.2 / 1;
+    border: 1px solid color-mix(in srgb, var(--c) 35%, var(--line-2));
+    border-radius: var(--radius);
+    background:
+        radial-gradient(circle at 30% 25%, color-mix(in srgb, var(--c) 30%, transparent), transparent 65%),
+        var(--surface);
+    cursor: pointer;
+    transition: transform .2s ease, box-shadow .25s ease, background .25s ease, border-color .25s ease;
+}
+.block-name {
+    position: absolute; left: 18px; bottom: 14px;
+    font-weight: 800; font-size: 17px;
+    opacity: 0; transform: translateY(6px);
+    transition: opacity .2s ease, transform .2s ease;
+}
+/* Se ilumina y muestra su nombre al pasar el ratón (o con el teclado) */
+.block:hover, .block:focus-visible, .block[aria-expanded="true"] {
+    transform: translateY(-3px);
+    border-color: var(--c);
+    background:
+        radial-gradient(circle at 30% 25%, color-mix(in srgb, var(--c) 60%, transparent), transparent 70%),
+        var(--surface-2);
+    box-shadow: 0 0 0 1px var(--c), 0 14px 40px color-mix(in srgb, var(--c) 40%, transparent);
+}
+.block:hover .block-name, .block:focus-visible .block-name, .block[aria-expanded="true"] .block-name { opacity: 1; transform: none; }
+@media (hover: none) { .block-name { opacity: 1; transform: none; } }   /* en pantallas táctiles siempre visibles */
+
+/* El cajón se abre animando la altura (grid 0fr → 1fr) */
+.drawer {
+    display: grid; grid-template-rows: 0fr;
+    max-width: 880px; margin: 0 auto;
+    transition: grid-template-rows .4s cubic-bezier(.2, .8, .2, 1);
+}
+.drawer.open { grid-template-rows: 1fr; }
+.drawer-inner { overflow: hidden; }
+.drawer-card {
+    position: relative; margin-top: 16px;
+    padding: 28px 30px; border-radius: var(--radius);
+    background: var(--surface); border: 1px solid var(--line-2);
+    border-top: 4px solid var(--c, var(--accent));
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-24px); opacity: 0;
+    transition: transform .4s cubic-bezier(.2, .8, .2, 1), opacity .3s ease;
+}
+.drawer.open .drawer-card { transform: none; opacity: 1; }
+.drawer-close { position: absolute; top: 16px; right: 16px; }
+.drawer-swatch { display: block; width: 36px; height: 36px; border-radius: 10px; background: var(--c, var(--accent)); margin-bottom: 14px; }
+.drawer-card h3 { font-size: 24px; font-weight: 800; }
+.drawer-card > p { margin-top: 6px; color: var(--ink-2); }
+.drawer-card dl { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 20px 0; }
+.drawer-card dl div { padding: 14px; border-radius: 12px; background: var(--surface-2); }
+.drawer-card dt { font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+.drawer-card dd { margin: 4px 0 0; font-weight: 800; font-size: 16px; }
+.drawer-tip { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 12px; padding: 14px; border-radius: 12px; background: var(--accent-soft); }
+.drawer-tip .icon { color: var(--accent-text); margin-top: 3px; }
+
+/* 8. CIERRE ------------------------------------------------------------------ */
+.cta {
+    text-align: center; padding: 100px 20px;
+    background: radial-gradient(ellipse 50% 60% at 50% 100%, rgba(16, 140, 128, .2), transparent 70%);
+}
+.cta .muted { margin-top: 10px; }
+.land-footer {
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px;
+    padding: 22px clamp(16px, 4vw, 48px);
+    border-top: 1px solid var(--line-2); color: var(--muted); font-size: 13.5px;
+}
+.integrantes { color: var(--ink-2); font-weight: 700; }
+
+/* 9. RESPONSIVE --------------------------------------------------------------- */
+@media (max-width: 900px) {
+    .land-nav { display: none; }
+    .goal { grid-template-columns: 1fr; gap: 18px; align-content: center; }
+    .goal-stack { height: 250px; }
+    .stack-coin { --step: 17px; width: 110px; height: 30px; }
+    .counter { margin-top: 12px; }
+    .milestones { margin-top: 14px; gap: 6px; font-size: 14px; }
+    .goal-info .muted { display: none; }
+    .mini-dash { grid-template-columns: repeat(2, 1fr); }
+    .mini-bars { height: 100px; }
+}
+@media (max-width: 600px) {
+    .land-header { gap: 10px; }
+    .land-header .brand-name { display: none; }   /* solo el ícono, para que quepan idioma y botón */
+    .blocks { grid-template-columns: repeat(2, 1fr); }
+    .drawer-card dl { grid-template-columns: 1fr; }
+    .coin3d { --d: 76px; }
+    .coin3d-face { font-size: 34px; }
+    .stack-detail { font-size: 12px; }
+    .guide-coin { width: 32px; height: 32px; }
+}
