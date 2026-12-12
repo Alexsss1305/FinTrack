@@ -7,7 +7,7 @@
 require_once __DIR__ . '/../includes/session.php';
 
 if (current_user() !== null) {
-    redirect('pages/dashboard.php');
+    redirect('vistas/dashboard.php');
 }
 
 $data = ['username' => '', 'nombre' => '', 'email' => ''];
@@ -60,7 +60,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 current_lang(),
             ]);
             flash('success', t('msg.registered'));
-            redirect('auth/login.php');
+            redirect('vistas/login.php');
         } catch (mysqli_sql_exception $ex) {
             // 1062 = clave duplicada (registro simultáneo con el mismo usuario/correo)
             $errors[] = $ex->getCode() === 1062 ? t('msg.username_taken') : t('msg.error');
@@ -117,5 +117,5 @@ require __DIR__ . '/../includes/guest_header.php';
     <button type="submit" class="btn btn-primary btn-block"><?= e(t('auth.register_btn')) ?></button>
 </form>
 
-<p class="auth-switch"><?= e(t('auth.have_account')) ?> <a href="<?= url('auth/login.php') ?>"><?= e(t('auth.login_link')) ?></a></p>
+<p class="auth-switch"><?= e(t('auth.have_account')) ?> <a href="<?= url('vistas/login.php') ?>"><?= e(t('auth.login_link')) ?></a></p>
 <?php require __DIR__ . '/../includes/guest_footer.php'; ?>

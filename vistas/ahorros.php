@@ -8,7 +8,7 @@
 require_once __DIR__ . '/../includes/auth.php';   // protege la página
 
 $uid  = (int) $USER['id_usuario'];
-$self = url('pages/ahorros.php');
+$self = url('vistas/ahorros.php');
 
 function find_goal(int $id, int $uid): ?array
 {

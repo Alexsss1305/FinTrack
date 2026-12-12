@@ -11,7 +11,7 @@
 require_once __DIR__ . '/../includes/auth.php';   // protege la página
 
 $uid  = (int) $USER['id_usuario'];
-$self = url('pages/perfil.php');
+$self = url('vistas/perfil.php');
 $data = ['nombre' => $USER['nombre'], 'email' => $USER['email'], 'idioma' => $USER['idioma']];
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -109,7 +109,7 @@ require __DIR__ . '/../includes/header.php';
     <section class="card session-card">
         <header class="card-head"><h3><?= icon('logout', 'icon-sm') ?><?= e(t('prof.session')) ?></h3></header>
         <p class="muted small"><?= e(t('prof.session_text')) ?></p>
-        <form method="post" action="<?= url('auth/logout.php') ?>">
+        <form method="post" action="<?= url('vistas/salir.php') ?>">
             <?= csrf_field() ?>
             <button type="submit" class="btn btn-danger-ghost"><?= icon('logout', 'icon-sm') ?><?= e(t('nav.logout')) ?></button>
         </form>

@@ -59,7 +59,7 @@ function require_login(): array
         } else {
             flash('info', t('msg.login_required'));
         }
-        redirect('auth/login.php');
+        redirect('vistas/login.php');
     }
     return $user;
 }
@@ -70,7 +70,7 @@ function require_admin(): array
     if ($user['rol'] !== 'admin') {
         http_response_code(403);
         flash('error', t('msg.forbidden'));
-        redirect('pages/dashboard.php');
+        redirect('vistas/dashboard.php');
     }
     return $user;
 }

@@ -92,7 +92,7 @@ function csrf_valid(): bool
  * Navegación
  * ------------------------------------------------------------------ */
 
-/** Construye una URL interna: url('pages/gastos.php') => /FinTrack/pages/gastos.php */
+/** Construye una URL interna: url('vistas/gastos.php') => /FinTrack/vistas/gastos.php */
 function url(string $path = ''): string
 {
     return BASE_URL . '/' . ltrim($path, '/');

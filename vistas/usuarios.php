@@ -12,7 +12,7 @@ require_once __DIR__ . '/../includes/auth.php';
 $USER = require_admin();
 
 $adminId = (int) $USER['id_usuario'];
-$self    = url('admin/usuarios.php');
+$self    = url('vistas/usuarios.php');
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && post('action') === 'delete') {
     $id = (int) post('id', '0');

@@ -7,4 +7,4 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     flash('success', t('msg.logged_out'));
 }
 
-redirect('auth/login.php');
+redirect('vistas/login.php');

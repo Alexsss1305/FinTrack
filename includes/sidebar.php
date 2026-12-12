@@ -1,30 +1,30 @@
 <?php
 /**
  * Menú lateral. El enlace "Administrar usuarios" solo se muestra al administrador,
- * pero la página admin/usuarios.php además lo verifica en el servidor (require_admin).
+ * pero la página vistas/usuarios.php además lo verifica en el servidor (require_admin).
  */
 $menu = [
     'nav.main' => [
-        'dashboard'    => ['pages/dashboard.php',    'dashboard', 'nav.dashboard'],
-        'ingresos'     => ['pages/ingresos.php',     'income',    'nav.incomes'],
-        'gastos'       => ['pages/gastos.php',       'expense',   'nav.expenses'],
-        'presupuestos' => ['pages/presupuestos.php', 'budget',    'nav.budgets'],
-        'ahorros'      => ['pages/ahorros.php',      'savings',   'nav.savings'],
+        'dashboard'    => ['vistas/dashboard.php',    'dashboard', 'nav.dashboard'],
+        'ingresos'     => ['vistas/ingresos.php',     'income',    'nav.incomes'],
+        'gastos'       => ['vistas/gastos.php',       'expense',   'nav.expenses'],
+        'presupuestos' => ['vistas/presupuestos.php', 'budget',    'nav.budgets'],
+        'ahorros'      => ['vistas/ahorros.php',      'savings',   'nav.savings'],
     ],
     'nav.management' => [
-        'categorias'   => ['pages/categorias.php',   'tag',       'nav.categories'],
-        'perfil'       => ['pages/perfil.php',       'user',      'nav.profile'],
+        'categorias'   => ['vistas/categorias.php',   'tag',       'nav.categories'],
+        'perfil'       => ['vistas/perfil.php',       'user',      'nav.profile'],
     ],
 ];
 if ($USER['rol'] === 'admin') {
     $menu['nav.admin'] = [
-        'usuarios' => ['admin/usuarios.php', 'users', 'nav.users'],
+        'usuarios' => ['vistas/usuarios.php', 'users', 'nav.users'],
     ];
 }
 ?>
 <aside class="sidebar" id="sidebar">
     <div class="sidebar-head">
-        <a class="brand" href="<?= url('pages/dashboard.php') ?>" title="FinTrack">
+        <a class="brand" href="<?= url('vistas/dashboard.php') ?>" title="FinTrack">
             <span class="brand-mark"><?= icon('logo') ?></span>
             <span class="brand-name">Fin<b>Track</b></span>
         </a>
@@ -56,7 +56,7 @@ if ($USER['rol'] === 'admin') {
             <small><?= e(t('nav.logged_as')) ?></small>
             <strong><?= e($USER['nombre']) ?></strong>
         </div>
-        <form method="post" action="<?= url('auth/logout.php') ?>">
+        <form method="post" action="<?= url('vistas/salir.php') ?>">
             <?= csrf_field() ?>
             <button type="submit" class="nav-link nav-logout" data-label="<?= e(t('nav.logout')) ?>"><?= icon('logout') ?><span><?= e(t('nav.logout')) ?></span></button>
         </form>

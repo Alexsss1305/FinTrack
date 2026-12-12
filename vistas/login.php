@@ -5,7 +5,7 @@
 require_once __DIR__ . '/../includes/session.php';
 
 if (current_user() !== null) {
-    redirect('pages/dashboard.php');
+    redirect('vistas/dashboard.php');
 }
 
 $identifier = '';
@@ -32,7 +32,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             }
             login_user($user);
             flash('success', t('msg.welcome', ['name' => $user['nombre']]));
-            redirect('pages/dashboard.php');
+            redirect('vistas/dashboard.php');
         }
 
         usleep(300000); // pequeña pausa ante credenciales incorrectas (frena ataques de fuerza bruta)
@@ -65,5 +65,5 @@ require __DIR__ . '/../includes/guest_header.php';
     <button type="submit" class="btn btn-primary btn-block"><?= e(t('auth.login_btn')) ?></button>
 </form>
 
-<p class="auth-switch"><?= e(t('auth.no_account')) ?> <a href="<?= url('auth/register.php') ?>"><?= e(t('auth.register_link')) ?></a></p>
+<p class="auth-switch"><?= e(t('auth.no_account')) ?> <a href="<?= url('vistas/registro.php') ?>"><?= e(t('auth.register_link')) ?></a></p>
 <?php require __DIR__ . '/../includes/guest_footer.php'; ?>

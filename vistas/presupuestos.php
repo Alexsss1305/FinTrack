@@ -8,7 +8,7 @@ require_once __DIR__ . '/../includes/auth.php';   // protege la página
 
 $uid = (int) $USER['id_usuario'];
 [$year, $month, $periodStr] = selected_period();
-$back = url('pages/presupuestos.php') . '?mes=';
+$back = url('vistas/presupuestos.php') . '?mes=';
 
 /** Presupuesto del usuario actual o null. */
 function find_budget(int $id, int $uid): ?array
@@ -140,7 +140,7 @@ require __DIR__ . '/../includes/header.php';
         <header class="card-head">
             <h3><?= icon($editing ? 'edit' : 'plus', 'icon-sm') ?><?= e(t($editing ? 'bud.edit' : 'bud.new')) ?></h3>
         </header>
-        <form method="post" class="form" action="<?= url('pages/presupuestos.php') ?>?mes=<?= e($periodStr) ?>">
+        <form method="post" class="form" action="<?= url('vistas/presupuestos.php') ?>?mes=<?= e($periodStr) ?>">
             <?= csrf_field() ?>
             <input type="hidden" name="action" value="save">
             <input type="hidden" name="id" value="<?= (int) $form['id'] ?>">
@@ -168,7 +168,7 @@ require __DIR__ . '/../includes/header.php';
             <?php if (!$editing): ?><small class="hint hint-block"><?= e(t('bud.form_hint')) ?></small><?php endif; ?>
             <div class="form-actions">
                 <?php if ($editing): ?>
-                    <a class="btn btn-ghost" href="<?= url('pages/presupuestos.php') ?>?mes=<?= e($periodStr) ?>"><?= e(t('common.cancel')) ?></a>
+                    <a class="btn btn-ghost" href="<?= url('vistas/presupuestos.php') ?>?mes=<?= e($periodStr) ?>"><?= e(t('common.cancel')) ?></a>
                 <?php endif; ?>
                 <button type="submit" class="btn btn-primary"><?= icon('check', 'icon-sm') ?><?= e(t($editing ? 'common.save_changes' : 'common.save')) ?></button>
             </div>
@@ -208,7 +208,7 @@ require __DIR__ . '/../includes/header.php';
                         </div>
                         <div class="card-actions">
                             <a class="icon-btn" href="?mes=<?= e($periodStr) ?>&edit=<?= (int) $b['id_presupuesto'] ?>#form" title="<?= e(t('common.edit')) ?>" aria-label="<?= e(t('common.edit')) ?>"><?= icon('edit') ?></a>
-                            <form method="post" action="<?= url('pages/presupuestos.php') ?>" data-confirm="<?= e(t('bud.confirm', ['name' => $name])) ?>">
+                            <form method="post" action="<?= url('vistas/presupuestos.php') ?>" data-confirm="<?= e(t('bud.confirm', ['name' => $name])) ?>">
                                 <?= csrf_field() ?>
                                 <input type="hidden" name="action" value="delete">
                                 <input type="hidden" name="id" value="<?= (int) $b['id_presupuesto'] ?>">

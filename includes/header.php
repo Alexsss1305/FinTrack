@@ -14,8 +14,8 @@ $sidebarCollapsed = ($_COOKIE['ft_sidebar'] ?? '') === 'collapsed';
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= e($pageTitle) ?> · <?= APP_NAME ?></title>
-    <link rel="icon" href="<?= url('assets/img/favicon.svg') ?>" type="image/svg+xml">
-    <link rel="stylesheet" href="<?= asset('assets/css/styles.css') ?>">
+    <link rel="icon" href="<?= url('img/favicon.svg') ?>" type="image/svg+xml">
+    <link rel="stylesheet" href="<?= asset('css/estilos.css') ?>">
 </head>
 <body class="app<?= $sidebarCollapsed ? ' sidebar-collapsed' : '' ?>">
 
@@ -37,7 +37,7 @@ $sidebarCollapsed = ($_COOKIE['ft_sidebar'] ?? '') === 'collapsed';
                 <?php endforeach; ?>
             </div>
 
-            <a class="user-chip" href="<?= url('pages/perfil.php') ?>" title="<?= e(t('nav.logged_as')) ?> <?= e($USER['username']) ?>">
+            <a class="user-chip" href="<?= url('vistas/perfil.php') ?>" title="<?= e(t('nav.logged_as')) ?> <?= e($USER['username']) ?>">
                 <span class="avatar"><?= e(initials($USER['nombre'])) ?></span>
                 <span class="user-chip-text">
                     <strong>@<?= e($USER['username']) ?></strong>

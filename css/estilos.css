@@ -8,7 +8,7 @@
 /* 1. FUENTE (alojada en el proyecto: no depende de internet) -------------- */
 @font-face {
     font-family: "Manrope";
-    src: url("../fonts/manrope-latin.woff2") format("woff2");
+    src: url("../fuentes/manrope-latin.woff2") format("woff2");
     font-weight: 400 800;
     font-style: normal;
     font-display: swap;

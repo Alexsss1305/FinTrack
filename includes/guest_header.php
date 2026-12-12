@@ -7,13 +7,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= e($pageTitle) ?> · <?= APP_NAME ?></title>
-    <link rel="icon" href="<?= url('assets/img/favicon.svg') ?>" type="image/svg+xml">
-    <link rel="stylesheet" href="<?= asset('assets/css/styles.css') ?>">
+    <link rel="icon" href="<?= url('img/favicon.svg') ?>" type="image/svg+xml">
+    <link rel="stylesheet" href="<?= asset('css/estilos.css') ?>">
 </head>
 <body class="guest">
 <div class="auth-shell">
     <section class="auth-hero">
-        <a class="brand" href="<?= url('auth/login.php') ?>">
+        <a class="brand" href="<?= url('vistas/login.php') ?>">
             <span class="brand-mark"><?= icon('logo') ?></span>
             <span class="brand-name">Fin<b>Track</b></span>
         </a>

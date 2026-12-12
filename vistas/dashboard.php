@@ -108,8 +108,8 @@ $firstName = explode(' ', trim($USER['nombre']))[0];
         <p class="muted"><?= e(t('dash.subtitle', ['date' => format_date(date('Y-m-d'))])) ?></p>
     </div>
     <div class="head-actions">
-        <a class="btn btn-ghost" href="<?= url('pages/ingresos.php') ?>#form"><?= icon('plus', 'icon-sm') ?><?= e(t('dash.add_income')) ?></a>
-        <a class="btn btn-primary" href="<?= url('pages/gastos.php') ?>#form"><?= icon('plus', 'icon-sm') ?><?= e(t('dash.add_expense')) ?></a>
+        <a class="btn btn-ghost" href="<?= url('vistas/ingresos.php') ?>#form"><?= icon('plus', 'icon-sm') ?><?= e(t('dash.add_income')) ?></a>
+        <a class="btn btn-primary" href="<?= url('vistas/gastos.php') ?>#form"><?= icon('plus', 'icon-sm') ?><?= e(t('dash.add_expense')) ?></a>
     </div>
 </div>
 
@@ -117,7 +117,7 @@ $firstName = explode(' ', trim($USER['nombre']))[0];
     <div class="alert alert-danger">
         <?= icon('alert') ?>
         <p><?= e(t('dash.budget_alert', ['n' => $overCount])) ?></p>
-        <a href="<?= url('pages/presupuestos.php') ?>"><?= e(t('common.view_all')) ?> →</a>
+        <a href="<?= url('vistas/presupuestos.php') ?>"><?= e(t('common.view_all')) ?> →</a>
     </div>
 <?php endif; ?>
 
@@ -217,13 +217,13 @@ $firstName = explode(' ', trim($USER['nombre']))[0];
     <section class="card span-2-md">
         <header class="card-head">
             <h3><?= e(t('dash.budgets')) ?></h3>
-            <a class="btn-link" href="<?= url('pages/presupuestos.php') ?>"><?= e(t('common.view_all')) ?> →</a>
+            <a class="btn-link" href="<?= url('vistas/presupuestos.php') ?>"><?= e(t('common.view_all')) ?> →</a>
         </header>
         <?php if (!$budgets): ?>
             <div class="empty empty-sm">
                 <?= icon('budget') ?>
                 <p><?= e(t('dash.no_budgets')) ?></p>
-                <a class="btn btn-ghost btn-sm" href="<?= url('pages/presupuestos.php') ?>"><?= e(t('dash.create_budget')) ?></a>
+                <a class="btn btn-ghost btn-sm" href="<?= url('vistas/presupuestos.php') ?>"><?= e(t('dash.create_budget')) ?></a>
             </div>
         <?php else: ?>
             <ul class="budget-mini">

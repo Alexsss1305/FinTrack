@@ -2,7 +2,7 @@
 /**
  * Módulo compartido de INGRESOS y GASTOS (CRUD completo).
  *
- * pages/ingresos.php y pages/gastos.php solo definen $TIPO ('ingreso' | 'gasto')
+ * vistas/ingresos.php y vistas/gastos.php solo definen $TIPO ('ingreso' | 'gasto')
  * e incluyen este archivo, así la lógica no se duplica.
  *
  * - Alta: procedimiento almacenado sp_registrar_ingreso / sp_registrar_gasto.
@@ -18,7 +18,7 @@ $CONFIGS = [
         'pk'     => 'id_ingreso',
         'proc'   => 'sp_registrar_ingreso',
         'key'    => 'income',
-        'page'   => 'pages/ingresos.php',
+        'page'   => 'vistas/ingresos.php',
         'active' => 'ingresos',
         'icon'   => 'income',
     ],
@@ -27,7 +27,7 @@ $CONFIGS = [
         'pk'     => 'id_gasto',
         'proc'   => 'sp_registrar_gasto',
         'key'    => 'expense',
-        'page'   => 'pages/gastos.php',
+        'page'   => 'vistas/gastos.php',
         'active' => 'gastos',
         'icon'   => 'expense',
     ],
@@ -182,7 +182,7 @@ require __DIR__ . '/header.php';
         <h1><?= e(t($k . 'title')) ?></h1>
         <p class="muted"><?= e(t($k . 'subtitle')) ?></p>
     </div>
-    <a class="btn btn-ghost" href="<?= url('pages/categorias.php') ?>"><?= icon('tag', 'icon-sm') ?><?= e(t('mov.manage_categories')) ?></a>
+    <a class="btn btn-ghost" href="<?= url('vistas/categorias.php') ?>"><?= icon('tag', 'icon-sm') ?><?= e(t('mov.manage_categories')) ?></a>
 </div>
 
 <section class="stats-row">
