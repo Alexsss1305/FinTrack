@@ -778,3 +778,39 @@ input::placeholder { color: #6f7884; }
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* 9. AYUDAS PARA EL USUARIO ------------------------------------------------- */
+/* Primeros pasos (dashboard de una cuenta nueva) */
+.onboarding { margin-bottom: 22px; border-color: var(--accent-line); }
+.onboarding .progress { margin: 4px 0 14px; }
+.onboarding-count { font-size: 13px; font-weight: 700; color: var(--accent-text); white-space: nowrap; }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.steps li {
+    display: flex; align-items: center; gap: 12px;
+    padding: 12px 14px; border-radius: var(--radius-sm);
+    background: var(--surface-2); border: 1px solid var(--line-2);
+}
+.step-num {
+    display: grid; place-items: center; flex-shrink: 0;
+    width: 28px; height: 28px; border-radius: 50%;
+    background: var(--surface-3); font-weight: 800; font-size: 13px;
+}
+.step-text { display: flex; align-items: center; gap: 8px; flex: 1; font-weight: 600; min-width: 0; }
+.step-text .icon { color: var(--muted); }
+.steps li.done .step-num { background: var(--accent); color: #fff; }
+.steps li.done .step-text { color: var(--muted); text-decoration: line-through; }
+
+/* Usuarios de prueba (login) */
+.demo-users {
+    margin-top: 26px; padding: 16px 18px;
+    border-radius: var(--radius-sm); border: 1px dashed var(--line);
+    background: var(--surface);
+}
+.demo-users > strong { display: flex; align-items: center; gap: 8px; font-size: 14px; }
+.demo-users > strong .icon { color: var(--accent-text); }
+.demo-users ul { list-style: none; margin: 10px 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.demo-users li { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 14px; }
+
+@media (max-width: 700px) {
+    .steps { grid-template-columns: 1fr; }
+}

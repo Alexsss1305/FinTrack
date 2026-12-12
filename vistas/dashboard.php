@@ -95,6 +95,22 @@ $latest = db_query(
 $budgets = db_query('CALL sp_estado_presupuestos(?, ?, ?)', 'iii', [$uid, $year, $month]);
 $overCount = count(array_filter($budgets, fn($b) => (float) $b['porcentaje'] > 100));
 
+// --- Primeros pasos: guía para cuentas nuevas (se oculta cuando todo está hecho) ---
+$counts = db_row(
+    'SELECT (SELECT COUNT(*) FROM ingresos     WHERE id_usuario = ?) AS ingresos,
+            (SELECT COUNT(*) FROM gastos       WHERE id_usuario = ?) AS gastos,
+            (SELECT COUNT(*) FROM metas_ahorro WHERE id_usuario = ?) AS metas',
+    'iii',
+    [$uid, $uid, $uid]
+);
+$steps = [
+    ['start.income',  $counts['ingresos'] > 0, 'vistas/ingresos.php#form',     'income'],
+    ['start.expense', $counts['gastos'] > 0,   'vistas/gastos.php#form',       'expense'],
+    ['start.budget',  count($budgets) > 0,     'vistas/presupuestos.php',      'budget'],
+    ['start.goal',    $counts['metas'] > 0,    'vistas/ahorros.php',           'savings'],
+];
+$stepsDone = count(array_filter(array_column($steps, 1)));
+
 $pageTitle  = t('nav.dashboard');
 $activePage = 'dashboard';
 $useCharts  = true;
@@ -113,6 +129,33 @@ $firstName = explode(' ', trim($USER['nombre']))[0];
     </div>
 </div>
 
+<?php if ($stepsDone < count($steps)): ?>
+    <!-- Primeros pasos -->
+    <section class="card onboarding">
+        <header class="card-head">
+            <div>
+                <h3><?= e(t('start.title')) ?></h3>
+                <p class="muted small"><?= e(t('start.subtitle')) ?></p>
+            </div>
+            <span class="onboarding-count"><?= e(t('start.progress', ['done' => $stepsDone, 'total' => count($steps)])) ?></span>
+        </header>
+        <div class="progress"><span style="width: <?= $stepsDone * 100 / count($steps) ?>%"></span></div>
+        <ol class="steps">
+            <?php foreach ($steps as $n => [$label, $done, $href, $ico]): ?>
+                <li class="<?= $done ? 'done' : '' ?>">
+                    <span class="step-num"><?= $done ? icon('check', 'icon-sm') : $n + 1 ?></span>
+                    <span class="step-text"><?= icon($ico, 'icon-sm') ?><?= e(t($label)) ?></span>
+                    <?php if ($done): ?>
+                        <span class="status status-ok"><?= e(t('start.done')) ?></span>
+                    <?php else: ?>
+                        <a class="btn btn-ghost btn-sm" href="<?= url($href) ?>"><?= e(t('start.go')) ?> →</a>
+                    <?php endif; ?>
+                </li>
+            <?php endforeach; ?>
+        </ol>
+    </section>
+<?php endif; ?>
+
 <?php if ($overCount > 0): ?>
     <div class="alert alert-danger">
         <?= icon('alert') ?>
@@ -125,22 +168,22 @@ $firstName = explode(' ', trim($USER['nombre']))[0];
 <section class="kpi-grid">
     <article class="kpi kpi-balance">
         <div class="kpi-top"><span><?= e(t('dash.balance')) ?></span><span class="kpi-icon"><?= icon('wallet') ?></span></div>
-        <strong class="<?= $sum['saldo'] < 0 ? 'negative' : '' ?>"><?= money($sum['saldo']) ?></strong>
+        <strong class="<?= $sum['saldo'] < 0 ? 'negative' : '' ?>" data-count="<?= (float) $sum['saldo'] ?>"><?= money($sum['saldo']) ?></strong>
         <small><?= e(t('dash.balance_hint')) ?></small>
     </article>
     <article class="kpi kpi-income">
         <div class="kpi-top"><span><?= e(t('dash.total_income')) ?></span><span class="kpi-icon"><?= icon('income') ?></span></div>
-        <strong><?= money($sum['total_ingresos']) ?></strong>
+        <strong data-count="<?= (float) $sum['total_ingresos'] ?>"><?= money($sum['total_ingresos']) ?></strong>
         <small><?= e(t('dash.this_month', ['amount' => money($sum['ingresos_mes'], true)])) ?></small>
     </article>
     <article class="kpi kpi-expense">
         <div class="kpi-top"><span><?= e(t('dash.total_expense')) ?></span><span class="kpi-icon"><?= icon('expense') ?></span></div>
-        <strong><?= money($sum['total_gastos']) ?></strong>
+        <strong data-count="<?= (float) $sum['total_gastos'] ?>"><?= money($sum['total_gastos']) ?></strong>
         <small><?= e(t('dash.this_month', ['amount' => money($sum['gastos_mes']) ])) ?></small>
     </article>
     <article class="kpi kpi-savings">
         <div class="kpi-top"><span><?= e(t('dash.total_savings')) ?></span><span class="kpi-icon"><?= icon('savings') ?></span></div>
-        <strong><?= money($sum['total_ahorros']) ?></strong>
+        <strong data-count="<?= (float) $sum['total_ahorros'] ?>"><?= money($sum['total_ahorros']) ?></strong>
         <small><?= e(t('dash.this_month', ['amount' => money($sum['ahorros_mes'], true)])) ?></small>
     </article>
 </section>

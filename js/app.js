@@ -86,4 +86,53 @@
             if (el.value !== '' || el.tagName === 'SELECT') el.form.submit();
         });
     });
+
+    // --- Usuarios de prueba del login: el botón "Usar" llena el formulario ---
+    document.querySelectorAll('[data-demo-user]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            var form = document.querySelector('form.form');
+            form.querySelector('[name="identifier"]').value = btn.getAttribute('data-demo-user');
+            form.querySelector('[name="password"]').value = btn.getAttribute('data-demo-pass');
+            form.querySelector('[type="submit"]').focus();
+        });
+    });
+
+    /* ------------------------------------------------------------------
+     * Dinamismo (se omite si el usuario pidió reducir el movimiento)
+     * ------------------------------------------------------------------ */
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    // Contadores: los montos con data-count suben desde 0 hasta su valor.
+    // Igual que en la landing: valor = final · p, con p de 0 a 1 en 900 ms.
+    var moneda = new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    function formatear(valor) {
+        return (valor < 0 ? '-$' : '$') + moneda.format(Math.abs(valor));
+    }
+    document.querySelectorAll('[data-count]').forEach(function (el) {
+        var final = parseFloat(el.getAttribute('data-count')) || 0;
+        var inicio = null;
+        function paso(ms) {
+            if (inicio === null) inicio = ms;
+            var p = Math.min(1, (ms - inicio) / 900);
+            var suave = 1 - Math.pow(1 - p, 3);           // desacelera al final
+            el.textContent = formatear(final * suave);
+            if (p < 1) requestAnimationFrame(paso);
+        }
+        requestAnimationFrame(paso);
+    });
+
+    // Barras de progreso: crecen desde 0 hasta su ancho real al cargar la página
+    var barras = document.querySelectorAll('.progress > span');
+    barras.forEach(function (barra) {
+        barra.dataset.width = barra.style.width;
+        barra.style.width = '0';
+    });
+    requestAnimationFrame(function () {
+        requestAnimationFrame(function () {
+            barras.forEach(function (barra, i) {
+                barra.style.transition = 'width .8s cubic-bezier(.2, .8, .2, 1) ' + (i * 0.05) + 's';
+                barra.style.width = barra.dataset.width;
+            });
+        });
+    });
 })();

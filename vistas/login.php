@@ -66,4 +66,20 @@ require __DIR__ . '/../includes/guest_header.php';
 </form>
 
 <p class="auth-switch"><?= e(t('auth.no_account')) ?> <a href="<?= url('vistas/registro.php') ?>"><?= e(t('auth.register_link')) ?></a></p>
+
+<?php if (MODO_DEMO): ?>
+    <!-- Usuarios de prueba (database/datos_prueba.sql). Se oculta con MODO_DEMO = false en config.php -->
+    <div class="demo-users">
+        <strong><?= icon('info', 'icon-sm') ?><?= e(t('demo.title')) ?></strong>
+        <ul>
+            <?php foreach ([['demo', 'Demo1234', 'demo.user'], ['carlos', 'Demo1234', 'demo.empty'], ['admin', 'adminX1473', 'demo.admin']] as [$du, $dp, $dl]): ?>
+                <li>
+                    <span><b><?= e($du) ?></b> / <?= e($dp) ?> <small class="muted">· <?= e(t($dl)) ?></small></span>
+                    <button type="button" class="btn btn-ghost btn-sm" data-demo-user="<?= e($du) ?>" data-demo-pass="<?= e($dp) ?>"><?= e(t('demo.use')) ?></button>
+                </li>
+            <?php endforeach; ?>
+        </ul>
+        <small class="muted"><?= e(t('demo.hint')) ?></small>
+    </div>
+<?php endif; ?>
 <?php require __DIR__ . '/../includes/guest_footer.php'; ?>

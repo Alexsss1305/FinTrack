@@ -13,7 +13,7 @@
 <body class="guest">
 <div class="auth-shell">
     <section class="auth-hero">
-        <a class="brand" href="<?= url('vistas/login.php') ?>">
+        <a class="brand" href="<?= url('index.php') ?>">
             <span class="brand-mark"><?= icon('logo') ?></span>
             <span class="brand-name">Fin<b>Track</b></span>
         </a>
