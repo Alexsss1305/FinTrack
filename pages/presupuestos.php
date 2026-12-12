@@ -103,7 +103,7 @@ require __DIR__ . '/../includes/header.php';
 ?>
 <div class="page-head">
     <div>
-        <h2><?= e(t('bud.title')) ?></h2>
+        <h1><?= e(t('bud.title')) ?></h1>
         <p class="muted"><?= e(t('bud.subtitle')) ?></p>
     </div>
     <form method="get" class="period-picker">

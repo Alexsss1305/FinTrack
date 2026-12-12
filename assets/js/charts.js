@@ -14,8 +14,8 @@
     var SVG = 'http://www.w3.org/2000/svg';
     var css = getComputedStyle(document.documentElement);
     var COLORS = {
-        income: css.getPropertyValue('--income').trim() || '#257de0',
-        expense: css.getPropertyValue('--expense').trim() || '#f47230',
+        income: css.getPropertyValue('--income').trim() || '#17a597',
+        expense: css.getPropertyValue('--expense').trim() || '#e76624',
         surface: css.getPropertyValue('--surface').trim() || '#ffffff'
     };
 

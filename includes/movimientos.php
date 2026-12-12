@@ -179,7 +179,7 @@ require __DIR__ . '/header.php';
 ?>
 <div class="page-head">
     <div>
-        <h2><?= e(t($k . 'title')) ?></h2>
+        <h1><?= e(t($k . 'title')) ?></h1>
         <p class="muted"><?= e(t($k . 'subtitle')) ?></p>
     </div>
     <a class="btn btn-ghost" href="<?= url('pages/categorias.php') ?>"><?= icon('tag', 'icon-sm') ?><?= e(t('mov.manage_categories')) ?></a>

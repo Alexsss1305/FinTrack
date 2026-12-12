@@ -33,7 +33,7 @@ Aplicación web en **HTML5, CSS3, JavaScript nativo, PHP y MySQL/MariaDB** que c
 | Registro de nuevos usuarios | `auth/register.php`, que usa el procedimiento `sp_registrar_usuario` |
 | Perfil: actualizar datos excepto la llave primaria | `pages/perfil.php`: `id_usuario` (PK) y `username` en solo lectura; el `UPDATE` nunca los incluye |
 | Mínimo 5 secciones en el menú | Dashboard, Ingresos, Gastos, Presupuestos, Ahorros, Categorías y Mi perfil |
-| Diseño consistente, limpio y atractivo | Sidebar, tarjetas, gráficos SVG y diseño responsive (móvil, tablet y PC) |
+| Diseño consistente, limpio y atractivo | Estilo fintech: fondo grafito, acento #108C80 y tipografía Manrope; sidebar plegable, tarjetas, gráficos SVG y diseño responsive |
 | Cambio de idioma (Español + 1) | Español / Inglés (`lang/es.php`, `lang/en.php`); se mantiene al navegar |
 | Mostrar siempre el usuario con sesión | En la barra superior y en el sidebar de todas las páginas |
 | Usuario `admin` / `adminX1473` | Se crea en `fintrack.sql` (contraseña guardada en hash) |
@@ -65,7 +65,7 @@ FinTrack/
 ├── pages/       dashboard · ingresos · gastos · presupuestos · ahorros · categorias · perfil
 ├── admin/       usuarios.php
 ├── lang/        es.php · en.php
-├── assets/      css/styles.css · js/app.js · js/charts.js · img/favicon.svg
+├── assets/      css/styles.css · js/app.js · js/charts.js · img/favicon.svg · fonts/manrope-latin.woff2
 └── database/    fintrack.sql
 ```
 
@@ -123,7 +123,13 @@ $ok = $res[0]['filas'] > 0;   // 0 = la categoría no era válida para ese usuar
 
 ---
 
-## 6. Seguridad aplicada
+## 6. Diseño y recursos
+
+- **Tipografía Manrope:** se aloja en `assets/fonts/` y se carga con `@font-face` de CSS3, sin CDN, así que funciona sin internet. Su licencia es libre (SIL Open Font License 1.1).
+- **Colores:** el acento `#108C80` se usa en botones principales, elementos seleccionados e indicadores. En gráficos y enlaces se usa su variante clara `#17A597`, que se lee mejor sobre el fondo grafito y se distingue del naranja de gastos también con daltonismo.
+- **Barra lateral plegable:** el control junto al logo la contrae (solo íconos; el nombre de cada sección aparece al pasar el cursor) o la expande. El estado se recuerda en la cookie `ft_sidebar`.
+
+## 7. Seguridad aplicada
 
 - Contraseñas con `password_hash()` (bcrypt) y `password_verify()`.
 - Consultas preparadas con MySQLi en todas las operaciones (evitan la inyección SQL).
@@ -135,7 +141,7 @@ $ok = $res[0]['filas'] > 0;   // 0 = la categoría no era válida para ese usuar
 
 ---
 
-## 7. Entrega
+## 8. Entrega
 
 1. En phpMyAdmin, selecciona la base `fintrack` → **Exportar** → **Rápido / SQL**. Guarda el archivo dentro de `database/`.
 2. Comprime la carpeta `FinTrack` en un `.zip`.

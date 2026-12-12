@@ -18,6 +18,22 @@
         if (e.key === 'Escape') document.body.classList.remove('menu-open');
     });
 
+    // --- Barra lateral plegable (escritorio) ---
+    // El estado se guarda en una cookie para que PHP lo aplique al cargar cada página
+    // (así no "parpadea" al navegar entre secciones).
+    var sidebarToggle = document.querySelector('[data-sidebar-toggle]');
+    if (sidebarToggle) {
+        sidebarToggle.addEventListener('click', function () {
+            var collapsed = document.body.classList.toggle('sidebar-collapsed');
+            var label = sidebarToggle.getAttribute(collapsed ? 'data-label-expand' : 'data-label-collapse');
+            sidebarToggle.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+            sidebarToggle.setAttribute('aria-label', label);
+            sidebarToggle.setAttribute('title', label);
+            document.cookie = 'ft_sidebar=' + (collapsed ? 'collapsed' : 'expanded') +
+                '; path=/; max-age=31536000; SameSite=Lax';
+        });
+    }
+
     // --- Notificaciones ---
     function closeToast(toast) {
         toast.classList.add('hide');

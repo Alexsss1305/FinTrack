@@ -141,7 +141,7 @@ require __DIR__ . '/../includes/header.php';
 ?>
 <div class="page-head">
     <div>
-        <h2><?= e(t('sav.title')) ?></h2>
+        <h1><?= e(t('sav.title')) ?></h1>
         <p class="muted"><?= e(t('sav.subtitle')) ?></p>
     </div>
 </div>

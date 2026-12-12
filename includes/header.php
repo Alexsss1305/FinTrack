@@ -5,6 +5,8 @@
  */
 $pageTitle  = $pageTitle  ?? APP_NAME;
 $activePage = $activePage ?? '';
+// Estado de la barra lateral (expandida/contraída), recordado en una cookie por app.js
+$sidebarCollapsed = ($_COOKIE['ft_sidebar'] ?? '') === 'collapsed';
 ?>
 <!DOCTYPE html>
 <html lang="<?= e(current_lang()) ?>">
@@ -13,9 +15,9 @@ $activePage = $activePage ?? '';
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= e($pageTitle) ?> · <?= APP_NAME ?></title>
     <link rel="icon" href="<?= url('assets/img/favicon.svg') ?>" type="image/svg+xml">
-    <link rel="stylesheet" href="<?= url('assets/css/styles.css') ?>">
+    <link rel="stylesheet" href="<?= asset('assets/css/styles.css') ?>">
 </head>
-<body class="app">
+<body class="app<?= $sidebarCollapsed ? ' sidebar-collapsed' : '' ?>">
 
 <?php require __DIR__ . '/sidebar.php'; ?>
 
@@ -24,7 +26,6 @@ $activePage = $activePage ?? '';
         <button type="button" class="icon-btn menu-toggle" data-menu-toggle aria-label="<?= e(t('nav.open_menu')) ?>">
             <?= icon('menu') ?>
         </button>
-        <h1 class="topbar-title"><?= e($pageTitle) ?></h1>
 
         <div class="topbar-right">
             <div class="lang-switch" role="group" aria-label="<?= e(t('lang.switch')) ?>">

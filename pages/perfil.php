@@ -80,12 +80,13 @@ require __DIR__ . '/../includes/header.php';
 ?>
 <div class="page-head">
     <div>
-        <h2><?= e(t('prof.title')) ?></h2>
+        <h1><?= e(t('prof.title')) ?></h1>
         <p class="muted"><?= e(t('prof.subtitle')) ?></p>
     </div>
 </div>
 
 <div class="profile-grid">
+    <div class="profile-side">
     <!-- Tarjeta de identidad -->
     <section class="card profile-card">
         <span class="avatar avatar-xl"><?= e(initials($USER['nombre'])) ?></span>
@@ -103,6 +104,17 @@ require __DIR__ . '/../includes/header.php';
             <li><b><?= (int) $stats['metas'] ?></b><small><?= e(t('prof.stat_goals')) ?></small></li>
         </ul>
     </section>
+
+    <!-- Cerrar sesión (POST + CSRF, igual que en el menú lateral) -->
+    <section class="card session-card">
+        <header class="card-head"><h3><?= icon('logout', 'icon-sm') ?><?= e(t('prof.session')) ?></h3></header>
+        <p class="muted small"><?= e(t('prof.session_text')) ?></p>
+        <form method="post" action="<?= url('auth/logout.php') ?>">
+            <?= csrf_field() ?>
+            <button type="submit" class="btn btn-danger-ghost"><?= icon('logout', 'icon-sm') ?><?= e(t('nav.logout')) ?></button>
+        </form>
+    </section>
+    </div>
 
     <div class="stack">
         <!-- Datos personales -->

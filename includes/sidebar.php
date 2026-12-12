@@ -23,16 +23,27 @@ if ($USER['rol'] === 'admin') {
 }
 ?>
 <aside class="sidebar" id="sidebar">
-    <a class="brand" href="<?= url('pages/dashboard.php') ?>">
-        <span class="brand-mark"><?= icon('logo') ?></span>
-        <span class="brand-name">Fin<b>Track</b></span>
-    </a>
+    <div class="sidebar-head">
+        <a class="brand" href="<?= url('pages/dashboard.php') ?>" title="FinTrack">
+            <span class="brand-mark"><?= icon('logo') ?></span>
+            <span class="brand-name">Fin<b>Track</b></span>
+        </a>
+        <!-- Control para contraer / expandir la barra lateral -->
+        <button type="button" class="sidebar-toggle" data-sidebar-toggle
+                aria-controls="sidebar" aria-expanded="<?= $sidebarCollapsed ? 'false' : 'true' ?>"
+                data-label-collapse="<?= e(t('nav.collapse')) ?>" data-label-expand="<?= e(t('nav.expand')) ?>"
+                aria-label="<?= e(t($sidebarCollapsed ? 'nav.expand' : 'nav.collapse')) ?>"
+                title="<?= e(t($sidebarCollapsed ? 'nav.expand' : 'nav.collapse')) ?>">
+            <?= icon('chevrons-left') ?>
+        </button>
+    </div>
 
     <nav class="nav">
         <?php foreach ($menu as $sectionKey => $items): ?>
             <p class="nav-section"><?= e(t($sectionKey)) ?></p>
             <?php foreach ($items as $key => [$href, $ico, $label]): ?>
                 <a href="<?= url($href) ?>" class="nav-link <?= $activePage === $key ? 'active' : '' ?>"
+                   data-label="<?= e(t($label)) ?>"
                    <?= $activePage === $key ? 'aria-current="page"' : '' ?>>
                     <?= icon($ico) ?><span><?= e(t($label)) ?></span>
                 </a>
@@ -42,16 +53,12 @@ if ($USER['rol'] === 'admin') {
 
     <div class="sidebar-footer">
         <div class="sidebar-user">
-            <span class="avatar avatar-lg"><?= e(initials($USER['nombre'])) ?></span>
-            <div>
-                <small><?= e(t('nav.logged_as')) ?></small>
-                <strong><?= e($USER['nombre']) ?></strong>
-                <span>@<?= e($USER['username']) ?></span>
-            </div>
+            <small><?= e(t('nav.logged_as')) ?></small>
+            <strong><?= e($USER['nombre']) ?></strong>
         </div>
         <form method="post" action="<?= url('auth/logout.php') ?>">
             <?= csrf_field() ?>
-            <button type="submit" class="nav-link nav-logout"><?= icon('logout') ?><span><?= e(t('nav.logout')) ?></span></button>
+            <button type="submit" class="nav-link nav-logout" data-label="<?= e(t('nav.logout')) ?>"><?= icon('logout') ?><span><?= e(t('nav.logout')) ?></span></button>
         </form>
     </div>
 </aside>

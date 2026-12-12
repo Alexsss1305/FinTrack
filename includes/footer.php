@@ -22,9 +22,9 @@
     </div>
 </div>
 
-<script src="<?= url('assets/js/app.js') ?>"></script>
+<script src="<?= asset('assets/js/app.js') ?>"></script>
 <?php if (!empty($useCharts)): ?>
-<script src="<?= url('assets/js/charts.js') ?>"></script>
+<script src="<?= asset('assets/js/charts.js') ?>"></script>
 <?php endif; ?>
 </body>
 </html>

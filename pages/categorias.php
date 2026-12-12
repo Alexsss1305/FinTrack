@@ -7,7 +7,7 @@ require_once __DIR__ . '/../includes/auth.php';   // protege la página
 
 $uid  = (int) $USER['id_usuario'];
 $self = url('pages/categorias.php');
-$palette = ['#257de0', '#f47230', '#00b894', '#f2a600', '#ee7fac', '#008a17', '#6a4ce2', '#ec4647'];
+$palette = ['#17a597', '#e76624', '#338ced', '#d28e05', '#e24d8b', '#0aac23', '#9887ef', '#eb6263']; // validada para el tema grafito
 
 function find_own_category(int $id, int $uid): ?array
 {
@@ -112,7 +112,7 @@ require __DIR__ . '/../includes/header.php';
 ?>
 <div class="page-head">
     <div>
-        <h2><?= e(t('cat.title')) ?></h2>
+        <h1><?= e(t('cat.title')) ?></h1>
         <p class="muted"><?= e(t('cat.subtitle')) ?></p>
     </div>
 </div>

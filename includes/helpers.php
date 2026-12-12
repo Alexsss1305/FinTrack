@@ -98,6 +98,18 @@ function url(string $path = ''): string
     return BASE_URL . '/' . ltrim($path, '/');
 }
 
+/**
+ * URL de un recurso estático con su versión (fecha de modificación).
+ * Al cambiar el archivo cambia la URL, y el navegador descarga la versión nueva
+ * en lugar de usar la copia guardada en caché.
+ */
+function asset(string $path): string
+{
+    $file = __DIR__ . '/../' . ltrim($path, '/');
+    $version = is_file($file) ? filemtime($file) : 0;
+    return url($path) . '?v=' . $version;
+}
+
 function redirect(string $path): never
 {
     header('Location: ' . url($path));

@@ -89,7 +89,7 @@ $deleteButton = function (array $u) use ($adminId, $self): string {
 ?>
 <div class="page-head">
     <div>
-        <h2><?= e(t('adm.title')) ?></h2>
+        <h1><?= e(t('adm.title')) ?></h1>
         <p class="muted"><?= e(t('adm.subtitle')) ?></p>
     </div>
 </div>

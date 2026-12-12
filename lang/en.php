@@ -56,6 +56,8 @@ return [
     'nav.logout'           => 'Log out',
     'nav.open_menu'        => 'Open menu',
     'nav.logged_as'        => 'Signed in as',
+    'nav.collapse'         => 'Collapse menu',
+    'nav.expand'           => 'Expand menu',
     'role.admin'           => 'Administrator',
     'role.usuario'         => 'User',
 
@@ -279,6 +281,8 @@ return [
     'prof.stat_incomes'    => 'Income records',
     'prof.stat_expenses'   => 'Expense records',
     'prof.stat_goals'      => 'Savings goals',
+    'prof.session'         => 'Session',
+    'prof.session_text'    => 'Sign out of FinTrack on this device.',
 
     // --- Administration ---
     'adm.title'            => 'Manage users',

@@ -104,7 +104,7 @@ $firstName = explode(' ', trim($USER['nombre']))[0];
 ?>
 <div class="page-head">
     <div>
-        <h2><?= e(t('dash.greeting', ['name' => $firstName])) ?></h2>
+        <h1><?= e(t('dash.greeting', ['name' => $firstName])) ?></h1>
         <p class="muted"><?= e(t('dash.subtitle', ['date' => format_date(date('Y-m-d'))])) ?></p>
     </div>
     <div class="head-actions">

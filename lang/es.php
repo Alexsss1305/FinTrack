@@ -56,6 +56,8 @@ return [
     'nav.logout'           => 'Cerrar sesión',
     'nav.open_menu'        => 'Abrir menú',
     'nav.logged_as'        => 'Sesión iniciada como',
+    'nav.collapse'         => 'Contraer menú',
+    'nav.expand'           => 'Expandir menú',
     'role.admin'           => 'Administrador',
     'role.usuario'         => 'Usuario',
 
@@ -279,6 +281,8 @@ return [
     'prof.stat_incomes'    => 'Ingresos registrados',
     'prof.stat_expenses'   => 'Gastos registrados',
     'prof.stat_goals'      => 'Metas de ahorro',
+    'prof.session'         => 'Sesión',
+    'prof.session_text'    => 'Cierra tu sesión de FinTrack en este dispositivo.',
 
     // --- Administración ---
     'adm.title'            => 'Administrar usuarios',

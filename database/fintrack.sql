@@ -59,7 +59,7 @@ CREATE TABLE categorias (
   clave         VARCHAR(30)  NULL,
   nombre        VARCHAR(50)  NOT NULL,
   tipo          ENUM('ingreso','gasto') NOT NULL,
-  color         CHAR(7)      NOT NULL DEFAULT '#257de0',
+  color         CHAR(7)      NOT NULL DEFAULT '#17a597',
   PRIMARY KEY (id_categoria),
   KEY idx_categorias_usuario (id_usuario, tipo),
   UNIQUE KEY uq_categorias_usuario_nombre (id_usuario, tipo, nombre),
@@ -160,19 +160,19 @@ INSERT INTO usuarios (username, nombre, email, password_hash, rol, idioma) VALUE
 
 -- Categorías predefinidas (globales)
 INSERT INTO categorias (id_usuario, clave, nombre, tipo, color) VALUES
-(NULL, 'salary',        'Salario',          'ingreso', '#257de0'),
-(NULL, 'freelance',     'Trabajo independiente', 'ingreso', '#00b894'),
-(NULL, 'investments',   'Inversiones',      'ingreso', '#6a4ce2'),
-(NULL, 'gifts',         'Regalos',          'ingreso', '#ee7fac'),
+(NULL, 'salary',        'Salario',          'ingreso', '#338ced'),
+(NULL, 'freelance',     'Trabajo independiente', 'ingreso', '#17a597'),
+(NULL, 'investments',   'Inversiones',      'ingreso', '#9887ef'),
+(NULL, 'gifts',         'Regalos',          'ingreso', '#e24d8b'),
 (NULL, 'other_income',  'Otros ingresos',   'ingreso', '#8a94a6'),
-(NULL, 'food',          'Alimentación',     'gasto',   '#f47230'),
-(NULL, 'housing',       'Vivienda',         'gasto',   '#257de0'),
-(NULL, 'transport',     'Transporte',       'gasto',   '#00b894'),
-(NULL, 'utilities',     'Servicios',        'gasto',   '#f2a600'),
-(NULL, 'health',        'Salud',            'gasto',   '#ec4647'),
-(NULL, 'education',     'Educación',        'gasto',   '#6a4ce2'),
-(NULL, 'entertainment', 'Entretenimiento',  'gasto',   '#ee7fac'),
-(NULL, 'shopping',      'Compras',          'gasto',   '#008a17'),
+(NULL, 'food',          'Alimentación',     'gasto',   '#e76624'),
+(NULL, 'housing',       'Vivienda',         'gasto',   '#338ced'),
+(NULL, 'transport',     'Transporte',       'gasto',   '#17a597'),
+(NULL, 'utilities',     'Servicios',        'gasto',   '#d28e05'),
+(NULL, 'health',        'Salud',            'gasto',   '#eb6263'),
+(NULL, 'education',     'Educación',        'gasto',   '#9887ef'),
+(NULL, 'entertainment', 'Entretenimiento',  'gasto',   '#e24d8b'),
+(NULL, 'shopping',      'Compras',          'gasto',   '#0aac23'),
 (NULL, 'other_expense', 'Otros gastos',     'gasto',   '#8a94a6');
 
 -- ---------------------------------------------------------------------
