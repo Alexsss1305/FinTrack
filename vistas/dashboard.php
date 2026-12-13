@@ -1,22 +1,16 @@
 <?php
-/**
- * DASHBOARD: resumen financiero del usuario autenticado.
- * Usa los procedimientos sp_resumen_financiero y sp_estado_presupuestos.
- */
-require_once __DIR__ . '/../includes/auth.php';   // protege la página
+require_once __DIR__ . '/../includes/auth.php';
 
 $uid   = (int) $USER['id_usuario'];
 $year  = (int) date('Y');
 $month = (int) date('n');
 
-// --- Totales (procedimiento almacenado) ---
 $sum = db_row('CALL sp_resumen_financiero(?, ?, ?)', 'iii', [$uid, $year, $month]);
 $monthNet  = $sum['ingresos_mes'] - $sum['gastos_mes'];
 $savingRate = $sum['ingresos_mes'] > 0
     ? max(0, round(($sum['ingresos_mes'] - $sum['gastos_mes']) * 100 / $sum['ingresos_mes']))
     : 0;
 
-// --- Tendencia: ingresos vs gastos de los últimos 6 meses ---
 $start = date('Y-m-01', strtotime('first day of -5 months'));
 $trendRaw = db_query(
     "SELECT 'i' AS t, DATE_FORMAT(fecha, '%Y-%m') AS ym, SUM(monto) AS total
@@ -27,13 +21,14 @@ $trendRaw = db_query(
     'isis',
     [$uid, $start, $uid, $start]
 );
-$trend = ['labels' => [], 'income' => [], 'expense' => []];
+$trend = ['labels' => [], 'titles' => [], 'income' => [], 'expense' => []];
 $index = [];
 for ($i = 5; $i >= 0; $i--) {
     $ts = strtotime("first day of -$i months");
     $ym = date('Y-m', $ts);
     $index[$ym] = count($trend['labels']);
-    $trend['labels'][]  = t('months_short')[(int) date('n', $ts) - 1] . ' ' . date('y', $ts);
+    $trend['labels'][]  = t('months_short')[(int) date('n', $ts) - 1];
+    $trend['titles'][]  = format_period((int) date('Y', $ts), (int) date('n', $ts));
     $trend['income'][]  = 0;
     $trend['expense'][] = 0;
 }
@@ -44,7 +39,6 @@ foreach ($trendRaw as $r) {
 }
 $trend['series'] = [t('chart.income'), t('chart.expense')];
 
-// --- Gastos del mes por categoría (máx. 7 porciones; el resto se agrupa en "Otras") ---
 $catRows = db_query(
     'SELECT c.clave, c.nombre, c.color, g.id_categoria, SUM(g.monto) AS total
        FROM gastos g
@@ -74,7 +68,6 @@ if (isset($other)) {
     $donut[] = $other;
 }
 
-// --- Últimas transacciones (ingresos + gastos) ---
 $latest = db_query(
     "SELECT * FROM (
         SELECT 'ingreso' AS tipo, i.descripcion, i.monto, i.fecha, i.creado_en, i.id_categoria, c.clave, c.nombre, c.color
@@ -91,11 +84,9 @@ $latest = db_query(
     [$uid, $uid]
 );
 
-// --- Presupuestos del mes (procedimiento almacenado) ---
 $budgets = db_query('CALL sp_estado_presupuestos(?, ?, ?)', 'iii', [$uid, $year, $month]);
 $overCount = count(array_filter($budgets, fn($b) => (float) $b['porcentaje'] > 100));
 
-// --- Primeros pasos: guía para cuentas nuevas (se oculta cuando todo está hecho) ---
 $counts = db_row(
     'SELECT (SELECT COUNT(*) FROM ingresos     WHERE id_usuario = ?) AS ingresos,
             (SELECT COUNT(*) FROM gastos       WHERE id_usuario = ?) AS gastos,
@@ -130,7 +121,6 @@ $firstName = explode(' ', trim($USER['nombre']))[0];
 </div>
 
 <?php if ($stepsDone < count($steps)): ?>
-    <!-- Primeros pasos -->
     <section class="card onboarding">
         <header class="card-head">
             <div>
@@ -164,7 +154,6 @@ $firstName = explode(' ', trim($USER['nombre']))[0];
     </div>
 <?php endif; ?>
 
-<!-- Tarjetas principales -->
 <section class="kpi-grid">
     <article class="kpi kpi-balance">
         <div class="kpi-top"><span><?= e(t('dash.balance')) ?></span><span class="kpi-icon"><?= icon('wallet') ?></span></div>
@@ -189,7 +178,6 @@ $firstName = explode(' ', trim($USER['nombre']))[0];
 </section>
 
 <div class="grid-dash">
-    <!-- Gráfico de tendencia -->
     <section class="card span-2">
         <header class="card-head">
             <div>
@@ -207,12 +195,11 @@ $firstName = explode(' ', trim($USER['nombre']))[0];
             <caption><?= e(t('dash.chart_trend')) ?></caption>
             <tr><th><?= e(t('common.month')) ?></th><th><?= e(t('chart.income')) ?></th><th><?= e(t('chart.expense')) ?></th></tr>
             <?php foreach ($trend['labels'] as $i => $label): ?>
-                <tr><td><?= e($label) ?></td><td><?= money($trend['income'][$i]) ?></td><td><?= money($trend['expense'][$i]) ?></td></tr>
+                <tr><td><?= e($trend['titles'][$i]) ?></td><td><?= money($trend['income'][$i]) ?></td><td><?= money($trend['expense'][$i]) ?></td></tr>
             <?php endforeach; ?>
         </table>
     </section>
 
-    <!-- Resumen mensual -->
     <section class="card">
         <header class="card-head"><h3><?= e(t('dash.monthly_summary', ['period' => format_period($year, $month)])) ?></h3></header>
         <ul class="summary-list">
@@ -227,7 +214,6 @@ $firstName = explode(' ', trim($USER['nombre']))[0];
         </div>
     </section>
 
-    <!-- Distribución por categoría -->
     <section class="card span-2-lg donut-card">
         <header class="card-head">
             <div>
@@ -256,7 +242,6 @@ $firstName = explode(' ', trim($USER['nombre']))[0];
         <?php endif; ?>
     </section>
 
-    <!-- Presupuestos -->
     <section class="card span-2-md">
         <header class="card-head">
             <h3><?= e(t('dash.budgets')) ?></h3>
@@ -288,7 +273,6 @@ $firstName = explode(' ', trim($USER['nombre']))[0];
         <?php endif; ?>
     </section>
 
-    <!-- Últimas transacciones -->
     <section class="card span-3">
         <header class="card-head"><h3><?= e(t('dash.latest')) ?></h3></header>
         <?php if (!$latest): ?>

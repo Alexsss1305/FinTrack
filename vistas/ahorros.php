@@ -1,11 +1,5 @@
 <?php
-/**
- * AHORROS: metas de ahorro y sus aportaciones.
- * - Las aportaciones se registran con el procedimiento sp_registrar_aportacion,
- *   que solo inserta si la meta pertenece al usuario.
- * - Las aportaciones se descuentan del saldo disponible (ver sp_resumen_financiero).
- */
-require_once __DIR__ . '/../includes/auth.php';   // protege la página
+require_once __DIR__ . '/../includes/auth.php';
 
 $uid  = (int) $USER['id_usuario'];
 $self = url('vistas/ahorros.php');
@@ -76,7 +70,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             break;
 
         case 'delete_contribution':
-            // Solo se borra si la meta de la aportación es del usuario
             $ok = db_exec('DELETE a FROM aportaciones_ahorro a
                              JOIN metas_ahorro m ON m.id_meta = a.id_meta
                             WHERE a.id_aportacion = ? AND m.id_usuario = ?', 'ii', [$id, $uid]);
@@ -104,7 +97,6 @@ if ($editId > 0 && $_SERVER['REQUEST_METHOD'] !== 'POST') {
 }
 $editing = $form['id'] > 0;
 
-// Metas con su total ahorrado
 $goals = db_query(
     'SELECT m.id_meta, m.nombre, m.monto_objetivo, m.fecha_limite,
             COALESCE(SUM(a.monto), 0) AS ahorrado, COUNT(a.id_aportacion) AS num_aportes
@@ -117,7 +109,6 @@ $goals = db_query(
     [$uid]
 );
 
-// Historial de aportaciones agrupado por meta
 $history = [];
 foreach (db_query(
     'SELECT a.id_aportacion, a.id_meta, a.monto, a.fecha, a.nota

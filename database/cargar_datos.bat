@@ -1,8 +1,4 @@
 @echo off
-rem =====================================================================
-rem FinTrack - Carga de la base de datos con el MySQL de XAMPP
-rem Uso: doble clic sobre este archivo (MySQL debe estar iniciado en XAMPP)
-rem =====================================================================
 chcp 65001 >nul
 setlocal
 

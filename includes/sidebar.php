@@ -1,8 +1,4 @@
 <?php
-/**
- * Menú lateral. El enlace "Administrar usuarios" solo se muestra al administrador,
- * pero la página vistas/usuarios.php además lo verifica en el servidor (require_admin).
- */
 $menu = [
     'nav.main' => [
         'dashboard'    => ['vistas/dashboard.php',    'dashboard', 'nav.dashboard'],
@@ -28,7 +24,6 @@ if ($USER['rol'] === 'admin') {
             <span class="brand-mark"><?= icon('logo') ?></span>
             <span class="brand-name">Fin<b>Track</b></span>
         </a>
-        <!-- Control para contraer / expandir la barra lateral -->
         <button type="button" class="sidebar-toggle" data-sidebar-toggle
                 aria-controls="sidebar" aria-expanded="<?= $sidebarCollapsed ? 'false' : 'true' ?>"
                 data-label-collapse="<?= e(t('nav.collapse')) ?>" data-label-expand="<?= e(t('nav.expand')) ?>"

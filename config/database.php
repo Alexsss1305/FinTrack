@@ -1,13 +1,4 @@
 <?php
-/**
- * Conexión a MySQL mediante MySQLi.
- *
- * - Una única conexión por petición (patrón "singleton" sencillo con static).
- * - MYSQLI_REPORT_STRICT hace que los errores lancen excepciones (mysqli_sql_exception),
- *   así no pasan desapercibidos.
- * - Todas las consultas de la aplicación usan sentencias preparadas (ver db_query / db_exec
- *   en includes/helpers.php) para evitar inyección SQL.
- */
 
 require_once __DIR__ . '/config.php';
 

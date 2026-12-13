@@ -1,7 +1,4 @@
 <?php
-/**
- * Inicio de sesión. Acepta nombre de usuario o correo y valida con password_verify().
- */
 require_once __DIR__ . '/../includes/session.php';
 
 if (current_user() !== null) {
@@ -25,7 +22,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         );
 
         if ($user && password_verify($password, $user['password_hash'])) {
-            // Si el algoritmo de hash por defecto cambió, se actualiza el hash guardado
             if (password_needs_rehash($user['password_hash'], PASSWORD_DEFAULT)) {
                 db_exec('UPDATE usuarios SET password_hash = ? WHERE id_usuario = ?', 'si',
                     [password_hash($password, PASSWORD_DEFAULT), $user['id_usuario']]);
@@ -35,7 +31,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             redirect('vistas/dashboard.php');
         }
 
-        usleep(300000); // pequeña pausa ante credenciales incorrectas (frena ataques de fuerza bruta)
+        usleep(300000);
         flash('error', t('msg.login_failed'));
     }
 }
@@ -57,9 +53,10 @@ require __DIR__ . '/../includes/guest_header.php';
     </label>
     <label class="field">
         <span><?= e(t('auth.password')) ?></span>
-        <div class="input-icon">
+        <div class="input-icon has-toggle">
             <?= icon('lock') ?>
             <input type="password" name="password" autocomplete="current-password" required>
+            <?= password_toggle() ?>
         </div>
     </label>
     <button type="submit" class="btn btn-primary btn-block"><?= e(t('auth.login_btn')) ?></button>
@@ -68,7 +65,6 @@ require __DIR__ . '/../includes/guest_header.php';
 <p class="auth-switch"><?= e(t('auth.no_account')) ?> <a href="<?= url('vistas/registro.php') ?>"><?= e(t('auth.register_link')) ?></a></p>
 
 <?php if (MODO_DEMO): ?>
-    <!-- Usuarios de prueba (database/datos_prueba.sql). Se oculta con MODO_DEMO = false en config.php -->
     <div class="demo-users">
         <strong><?= icon('info', 'icon-sm') ?><?= e(t('demo.title')) ?></strong>
         <ul>
@@ -79,7 +75,6 @@ require __DIR__ . '/../includes/guest_header.php';
                 </li>
             <?php endforeach; ?>
         </ul>
-        <small class="muted"><?= e(t('demo.hint')) ?></small>
     </div>
 <?php endif; ?>
 <?php require __DIR__ . '/../includes/guest_footer.php'; ?>

@@ -1,9 +1,4 @@
 <?php
-/**
- * Registro de nuevos usuarios (rol 'usuario').
- * La contraseña se guarda con password_hash() y el alta se hace con el
- * procedimiento almacenado sp_registrar_usuario.
- */
 require_once __DIR__ . '/../includes/session.php';
 
 if (current_user() !== null) {
@@ -62,7 +57,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             flash('success', t('msg.registered'));
             redirect('vistas/login.php');
         } catch (mysqli_sql_exception $ex) {
-            // 1062 = clave duplicada (registro simultáneo con el mismo usuario/correo)
             $errors[] = $ex->getCode() === 1062 ? t('msg.username_taken') : t('msg.error');
         }
     }
@@ -102,14 +96,16 @@ require __DIR__ . '/../includes/guest_header.php';
     <div class="grid-2">
         <label class="field">
             <span><?= e(t('auth.password')) ?></span>
-            <div class="input-icon"><?= icon('lock') ?>
+            <div class="input-icon has-toggle"><?= icon('lock') ?>
                 <input type="password" name="password" minlength="8" autocomplete="new-password" required>
+                <?= password_toggle() ?>
             </div>
         </label>
         <label class="field">
             <span><?= e(t('auth.password_confirm')) ?></span>
-            <div class="input-icon"><?= icon('lock') ?>
+            <div class="input-icon has-toggle"><?= icon('lock') ?>
                 <input type="password" name="password_confirm" minlength="8" autocomplete="new-password" required>
+                <?= password_toggle() ?>
             </div>
         </label>
     </div>

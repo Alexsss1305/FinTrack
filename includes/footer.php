@@ -1,5 +1,4 @@
 <?php
-/** Cierre de las páginas privadas: notificaciones, modal de confirmación y scripts. */
 ?>
     </main>
     <footer class="app-footer">
@@ -9,7 +8,6 @@
 
 <?php require __DIR__ . '/toasts.php'; ?>
 
-<!-- Modal de confirmación para acciones destructivas (usado por formularios con data-confirm) -->
 <div class="modal" id="confirm-modal" hidden>
     <div class="modal-card" role="alertdialog" aria-modal="true" aria-labelledby="confirm-title" aria-describedby="confirm-text">
         <span class="modal-icon"><?= icon('alert') ?></span>

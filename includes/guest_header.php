@@ -1,5 +1,4 @@
 <?php
-/** Diseño de las pantallas públicas (login / registro). Espera $pageTitle. */
 ?>
 <!DOCTYPE html>
 <html lang="<?= e(current_lang()) ?>">

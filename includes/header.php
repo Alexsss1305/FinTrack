@@ -1,11 +1,6 @@
 <?php
-/**
- * Cabecera de las páginas privadas: <head>, sidebar y barra superior.
- * Variables esperadas: $USER (de auth.php), $pageTitle, $activePage.
- */
 $pageTitle  = $pageTitle  ?? APP_NAME;
 $activePage = $activePage ?? '';
-// Estado de la barra lateral (expandida/contraída), recordado en una cookie por app.js
 $sidebarCollapsed = ($_COOKIE['ft_sidebar'] ?? '') === 'collapsed';
 ?>
 <!DOCTYPE html>

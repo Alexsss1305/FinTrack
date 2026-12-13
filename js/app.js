@@ -1,14 +1,6 @@
-/**
- * FinTrack · Interacciones generales (JavaScript nativo, sin librerías).
- *  - Menú lateral en móviles
- *  - Notificaciones (toasts) que se cierran solas
- *  - Modal de confirmación para formularios con data-confirm
- *  - Filtros que se envían automáticamente (data-autosubmit)
- */
 (function () {
     'use strict';
 
-    // --- Menú lateral (móvil / tablet) ---
     document.querySelectorAll('[data-menu-toggle]').forEach(function (el) {
         el.addEventListener('click', function () {
             document.body.classList.toggle('menu-open');
@@ -18,9 +10,6 @@
         if (e.key === 'Escape') document.body.classList.remove('menu-open');
     });
 
-    // --- Barra lateral plegable (escritorio) ---
-    // El estado se guarda en una cookie para que PHP lo aplique al cargar cada página
-    // (así no "parpadea" al navegar entre secciones).
     var sidebarToggle = document.querySelector('[data-sidebar-toggle]');
     if (sidebarToggle) {
         sidebarToggle.addEventListener('click', function () {
@@ -34,7 +23,6 @@
         });
     }
 
-    // --- Notificaciones ---
     function closeToast(toast) {
         toast.classList.add('hide');
         setTimeout(function () { toast.remove(); }, 300);
@@ -45,7 +33,6 @@
         setTimeout(function () { closeToast(toast); }, (isError ? 7000 : 4500) + i * 400);
     });
 
-    // --- Confirmación de acciones destructivas ---
     var modal = document.getElementById('confirm-modal');
     var pendingForm = null;
 
@@ -80,14 +67,26 @@
         });
     }
 
-    // --- Filtros automáticos ---
     document.querySelectorAll('[data-autosubmit]').forEach(function (el) {
         el.addEventListener('change', function () {
             if (el.value !== '' || el.tagName === 'SELECT') el.form.submit();
         });
     });
 
-    // --- Usuarios de prueba del login: el botón "Usar" llena el formulario ---
+    document.querySelectorAll('[data-pass-toggle]').forEach(function (btn) {
+        btn.addEventListener('click', function (ev) {
+            ev.preventDefault();
+            var input = btn.parentNode.querySelector('input');
+            var show = input.type === 'password';
+            input.type = show ? 'text' : 'password';
+            var label = btn.getAttribute(show ? 'data-label-hide' : 'data-label-show');
+            btn.setAttribute('aria-pressed', show ? 'true' : 'false');
+            btn.setAttribute('aria-label', label);
+            btn.setAttribute('title', label);
+            input.focus();
+        });
+    });
+
     document.querySelectorAll('[data-demo-user]').forEach(function (btn) {
         btn.addEventListener('click', function () {
             var form = document.querySelector('form.form');
@@ -97,13 +96,8 @@
         });
     });
 
-    /* ------------------------------------------------------------------
-     * Dinamismo (se omite si el usuario pidió reducir el movimiento)
-     * ------------------------------------------------------------------ */
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-    // Contadores: los montos con data-count suben desde 0 hasta su valor.
-    // Igual que en la landing: valor = final · p, con p de 0 a 1 en 900 ms.
     var moneda = new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     function formatear(valor) {
         return (valor < 0 ? '-$' : '$') + moneda.format(Math.abs(valor));
@@ -114,14 +108,13 @@
         function paso(ms) {
             if (inicio === null) inicio = ms;
             var p = Math.min(1, (ms - inicio) / 900);
-            var suave = 1 - Math.pow(1 - p, 3);           // desacelera al final
+            var suave = 1 - Math.pow(1 - p, 3);
             el.textContent = formatear(final * suave);
             if (p < 1) requestAnimationFrame(paso);
         }
         requestAnimationFrame(paso);
     });
 
-    // Barras de progreso: crecen desde 0 hasta su ancho real al cargar la página
     var barras = document.querySelectorAll('.progress > span');
     barras.forEach(function (barra) {
         barra.dataset.width = barra.style.width;

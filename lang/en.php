@@ -1,7 +1,5 @@
 <?php
-/** English texts */
 return [
-    // --- General ---
     'app.tagline'          => 'Your personal finances, under control',
     'lang.name'            => 'English',
     'lang.switch'          => 'Language',
@@ -25,6 +23,8 @@ return [
     'common.clear'         => 'Clear',
     'common.search'        => 'Search',
     'common.month'         => 'Month',
+    'common.from'          => 'From',
+    'common.to'            => 'To',
     'common.total'         => 'Total',
     'common.records'       => '{n} records',
     'common.uncategorized' => 'Uncategorized',
@@ -41,7 +41,6 @@ return [
     'common.yes'           => 'Yes',
     'common.no'            => 'No',
 
-    // --- Navigation ---
     'nav.main'             => 'Main',
     'nav.management'       => 'Management',
     'nav.admin'            => 'Administration',
@@ -61,13 +60,14 @@ return [
     'role.admin'           => 'Administrator',
     'role.usuario'         => 'User',
 
-    // --- Authentication ---
     'auth.login_title'     => 'Sign in',
     'auth.login_subtitle'  => 'Welcome back. Enter your credentials to continue.',
     'auth.user_or_email'   => 'Username or email',
     'auth.username'        => 'Username',
     'auth.password'        => 'Password',
     'auth.password_confirm'=> 'Confirm password',
+    'auth.show_password'   => 'Show password',
+    'auth.hide_password'   => 'Hide password',
     'auth.full_name'       => 'Full name',
     'auth.email'           => 'Email address',
     'auth.login_btn'       => 'Sign in',
@@ -86,7 +86,6 @@ return [
     'auth.hero_point2'     => 'Alerts when you go over a budget',
     'auth.hero_point3'     => 'Savings goals with visual progress',
 
-    // --- Messages ---
     'msg.csrf'             => 'The form session expired. Please try again.',
     'msg.login_required'   => 'Please sign in to access FinTrack.',
     'msg.account_gone'     => 'Your account no longer exists. Contact the administrator.',
@@ -119,7 +118,6 @@ return [
     'msg.user_protected'   => 'You cannot delete your own account or another administrator.',
     'msg.error'            => 'An unexpected error occurred. Please try again.',
 
-    // --- Predefined categories ---
     'cat.salary'           => 'Salary',
     'cat.freelance'        => 'Freelance',
     'cat.investments'      => 'Investments',
@@ -136,7 +134,6 @@ return [
     'cat.other_expense'    => 'Other expenses',
     'cat.others'           => 'Others',
 
-    // --- Dashboard ---
     'dash.greeting'        => 'Hi, {name}',
     'dash.subtitle'        => 'Here is your financial summary as of {date}.',
     'dash.balance'         => 'Available balance',
@@ -151,7 +148,7 @@ return [
     'dash.month_savings'   => 'Moved to savings',
     'dash.month_net'       => 'Monthly balance',
     'dash.savings_rate'    => 'Savings rate',
-    'dash.chart_trend'     => 'Income vs. expenses',
+    'dash.chart_trend'     => 'Income vs expenses',
     'dash.chart_trend_sub' => 'Last 6 months',
     'dash.chart_categories'=> 'Expenses by category',
     'dash.chart_cat_sub'   => '{period}',
@@ -168,7 +165,6 @@ return [
     'chart.expense'        => 'Expenses',
     'chart.total'          => 'Total',
 
-    // --- Income / Expenses (transactions module) ---
     'mov.income.title'     => 'Income',
     'mov.income.subtitle'  => 'Record and review all the money you receive.',
     'mov.income.new'       => 'Add income',
@@ -194,7 +190,6 @@ return [
     'mov.average'          => 'Average',
     'mov.top_category'     => 'Top category',
 
-    // --- Budgets ---
     'bud.title'            => 'Budgets',
     'bud.subtitle'         => 'Set monthly spending limits per category and track your progress.',
     'bud.new'              => 'New budget',
@@ -217,7 +212,6 @@ return [
     'bud.period'           => 'Period',
     'bud.duplicate'        => 'A budget for that category already exists in that month.',
 
-    // --- Savings ---
     'sav.title'            => 'Savings goals',
     'sav.subtitle'         => 'Set targets, record contributions and watch your progress grow.',
     'sav.new'              => 'New goal',
@@ -249,7 +243,6 @@ return [
     'sav.contribution_saved' => 'Contribution recorded successfully.',
     'sav.balance_note'     => 'Contributions are deducted from your available balance.',
 
-    // --- Categories ---
     'cat.title'            => 'Categories',
     'cat.subtitle'         => 'Use the predefined categories or create your own for income and expenses.',
     'cat.new'              => 'New category',
@@ -263,12 +256,10 @@ return [
     'cat.confirm'          => 'The category “{name}” will be deleted.',
     'cat.type_locked'      => 'The type cannot be changed once the category is created.',
 
-    // --- Profile ---
     'prof.title'           => 'My profile',
     'prof.subtitle'        => 'Review and update your personal information.',
     'prof.account'         => 'Account details',
-    'prof.user_id'         => 'User ID (primary key)',
-    'prof.readonly'        => 'Account identifiers: they cannot be changed.',
+    'prof.readonly'        => 'The username cannot be changed.',
     'prof.personal'        => 'Personal information',
     'prof.language'        => 'Preferred language',
     'prof.security'        => 'Security',
@@ -284,7 +275,6 @@ return [
     'prof.session'         => 'Session',
     'prof.session_text'    => 'Sign out of FinTrack on this device.',
 
-    // --- Administration ---
     'adm.title'            => 'Manage users',
     'adm.subtitle'         => 'Review registered users and delete accounts when needed.',
     'adm.total_users'      => 'Registered users',
@@ -303,7 +293,6 @@ return [
     'adm.custom_categories'=> 'Custom categories',
     'adm.privacy_note'     => 'For privacy, the administrator only sees record counts, not amounts.',
 
-    // --- Landing page ---
     'land.title'           => 'Your personal finances, under control',
     'land.nav_how'         => 'How it works',
     'land.nav_goal'        => 'Goals',
@@ -332,7 +321,7 @@ return [
     'land.mod_budget_list' => ['One limit per category for each month', 'Three states: on track, close to the limit or over', 'Dashboard alert when you go over'],
     'land.mod_savings_list' => ['Target amount and optional deadline', 'Record each contribution with a note', 'Progress bar until you reach the goal'],
     'land.mod_categories_list' => ['14 default categories to get started', 'Create your own for income or expenses', 'Pick a color to spot them in the charts'],
-    'land.mod_dashboard_list' => ['Your available balance, always up to date', 'Income vs. expenses for the last 6 months', 'Spending by category and latest transactions'],
+    'land.mod_dashboard_list' => ['Your available balance, always up to date', 'Income vs expenses for the last 6 months', 'Spending by category and latest transactions'],
     'land.hover_hint'      => 'Hover over a card to see more.',
     'land.portal_kicker'   => '2 · Save',
     'land.portal_title'    => 'It all starts with saving your first dollar',
@@ -389,7 +378,6 @@ return [
     'land.footer_by'       => 'Developed by',
     'land.footer_course'   => 'Semester project · Web Development',
 
-    // --- Getting started (dashboard) ---
     'start.title'          => 'Getting started',
     'start.subtitle'       => 'Complete these steps to make the most of FinTrack.',
     'start.progress'       => '{done} of {total} completed',
@@ -400,11 +388,9 @@ return [
     'start.go'             => 'Go',
     'start.done'           => 'Done',
 
-    // --- Demo users (login) ---
     'demo.title'           => 'Demo users',
     'demo.user'            => 'user with data',
     'demo.empty'           => 'new account',
     'demo.admin'           => 'administrator',
     'demo.use'             => 'Use',
-    'demo.hint'            => 'If they do not work, load database/datos_prueba.sql.',
 ];

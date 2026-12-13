@@ -1,23 +1,8 @@
 <?php
-/**
- * PÁGINA DE INICIO (pública).
- *
- * Landing animada con el scroll. Las animaciones están en js/landing.js y los
- * estilos en css/landing.css. Sin JavaScript (o con "reducir movimiento" activado
- * en el sistema) el contenido se muestra completo y sin animaciones.
- *
- * Secciones:
- *   #inicio      Letra-objeto + objeto guía (la moneda del punto de la "i")
- *   #movimiento  Pantalla dividida + giro realista de la moneda
- *   #alcancia    Portal: la cámara entra en la alcancía
- *   #meta        Construcción progresiva + contador de meses
- *   #categorias  Selector de categorías con cajón de detalle
- */
 require_once __DIR__ . '/includes/session.php';
 
 $user = current_user();
 
-// Módulos de la aplicación (franja horizontal de la sección #movimiento)
 $modulos = [
     ['income',    'nav.incomes',    'land.mod_income'],
     ['expense',   'nav.expenses',   'land.mod_expense'],
@@ -27,7 +12,6 @@ $modulos = [
     ['dashboard', 'nav.dashboard',  'land.mod_dashboard'],
 ];
 
-// Categorías de gasto (sección #categorias): clave, color, tipo y % sugerido
 $categorias = [
     ['food',          '#e76624', 'need',  15],
     ['housing',       '#338ced', 'need',  30],
@@ -41,7 +25,6 @@ $categorias = [
 ];
 $tipos = ['need' => 'land.cat_need', 'want' => 'land.cat_want', 'mixed' => 'land.cat_mixed'];
 
-// Meta de la sección #meta: 12 meses ahorrando $250
 $mesesMeta  = 12;
 $aporteMes  = 250;
 $hitos      = [3, 6, 9, 12];
@@ -57,7 +40,6 @@ $hitos      = [3, 6, 9, 12];
     <link rel="icon" href="<?= url('img/favicon.svg') ?>" type="image/svg+xml">
     <link rel="stylesheet" href="<?= asset('css/estilos.css') ?>">
     <link rel="stylesheet" href="<?= asset('css/landing.css') ?>">
-    <!-- Activa las animaciones solo si hay JavaScript y el usuario no pidió reducir el movimiento -->
     <script>
         if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
             document.documentElement.classList.add('anim');
@@ -68,7 +50,6 @@ $hitos      = [3, 6, 9, 12];
 
 <a class="skip-link" href="#contenido"><?= e(t('land.skip')) ?></a>
 
-<!-- Objeto guía: la moneda que sale del logo y baja con el scroll (mecánicas 1 y 2) -->
 <div class="guide-coin" aria-hidden="true"><span class="coin-face">$</span></div>
 
 <header class="land-header">
@@ -98,7 +79,6 @@ $hitos      = [3, 6, 9, 12];
 
 <main id="contenido">
 
-    <!-- ============ 1. INICIO: letra-objeto ============ -->
     <section class="hero" id="inicio">
         <p class="kicker"><?= e(t('land.hero_kicker')) ?></p>
         <h1 class="wordmark" aria-label="FinTrack">
@@ -117,7 +97,6 @@ $hitos      = [3, 6, 9, 12];
         <a class="scroll-hint" href="#movimiento"><span></span><?= e(t('land.scroll_hint')) ?></a>
     </section>
 
-    <!-- ============ 2. MOVIMIENTO: pantalla dividida + giro realista ============ -->
     <section class="scene scene-split" id="movimiento" data-scene="split" data-hide-guide>
         <div class="scene-sticky split">
             <div class="split-top">
@@ -135,7 +114,6 @@ $hitos      = [3, 6, 9, 12];
                 </div>
             </div>
             <div class="split-bottom">
-                <!-- Al pasar el cursor (o enfocar con Tab) una tarjeta se amplía y muestra su lista de detalles -->
                 <ul class="strip">
                     <?php foreach ($modulos as $n => [$ico, $titulo, $texto]): ?>
                         <li class="strip-card" tabindex="0">
@@ -157,7 +135,6 @@ $hitos      = [3, 6, 9, 12];
         </div>
     </section>
 
-    <!-- ============ 3. ALCANCÍA: portal ============ -->
     <section class="scene scene-portal" id="alcancia" data-scene="portal" data-hide-guide>
         <div class="scene-sticky portal">
             <div class="portal-outside">
@@ -166,7 +143,6 @@ $hitos      = [3, 6, 9, 12];
                     <h2><?= e(t('land.portal_title')) ?></h2>
                     <p class="muted"><?= e(t('land.portal_text')) ?></p>
                 </div>
-                <!-- La ranura de la alcancía está en x=50 %, y=24 % del dibujo: es el punto por donde entra la cámara -->
                 <svg class="piggy" viewBox="0 0 320 240" role="img" aria-label="<?= e(t('land.portal_piggy')) ?>">
                     <ellipse cx="160" cy="226" rx="104" ry="10" fill="rgba(0,0,0,.35)"/>
                     <path d="M72 196 l-6 26 h26 l6 -20 M222 196 l6 26 h-26 l-6 -20" fill="#c55f87"/>
@@ -187,7 +163,6 @@ $hitos      = [3, 6, 9, 12];
                     <h2><?= e(t('land.portal_inside')) ?></h2>
                     <p class="muted"><?= e(t('land.portal_inside_text')) ?></p>
                 </div>
-                <!-- Vista previa del dashboard (datos de ejemplo). --g va de 0 a 1 y hace crecer barras y montos. -->
                 <div class="mini-dash">
                     <div class="kpi kpi-balance"><span><?= e(t('dash.balance')) ?></span><strong>$2,673.95</strong></div>
                     <div class="kpi kpi-income"><span><?= e(t('dash.month_income')) ?></span><strong>$1,216.20</strong></div>
@@ -231,7 +206,6 @@ $hitos      = [3, 6, 9, 12];
         </div>
     </section>
 
-    <!-- ============ 4. META: construcción progresiva + contador ============ -->
     <section class="scene scene-goal" id="meta" data-scene="goal">
         <div class="scene-sticky goal">
             <div class="goal-stack" role="img" aria-label="<?= e(t('land.goal_stack')) ?>">
@@ -266,7 +240,6 @@ $hitos      = [3, 6, 9, 12];
         </div>
     </section>
 
-    <!-- ============ 5. CATEGORÍAS: selector con cajón ============ -->
     <section class="selector" id="categorias">
         <div class="scene-copy center">
             <p class="kicker"><?= e(t('land.cat_kicker')) ?></p>
@@ -289,7 +262,6 @@ $hitos      = [3, 6, 9, 12];
             <?php endforeach; ?>
         </div>
 
-        <!-- Cajón de detalle: se abre al hacer clic en una categoría -->
         <div class="drawer" id="drawer" role="region" aria-live="polite" aria-labelledby="drawer-title" hidden>
             <div class="drawer-inner">
                 <div class="drawer-card">
@@ -308,7 +280,6 @@ $hitos      = [3, 6, 9, 12];
         </div>
     </section>
 
-    <!-- ============ 6. LLAMADO A LA ACCIÓN ============ -->
     <section class="cta" id="empezar">
         <h2><?= e(t('land.cta_title')) ?></h2>
         <p class="muted"><?= e(t('land.cta_text')) ?></p>

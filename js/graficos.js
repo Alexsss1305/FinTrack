@@ -1,13 +1,3 @@
-/**
- * FinTrack · Gráficos en SVG con JavaScript nativo (sin librerías externas).
- *
- * Uso en HTML:
- *   <div class="chart" data-chart="bars"  data-source="id-del-json"></div>
- *   <div class="chart" data-chart="donut" data-source="id-del-json"></div>
- *   <script type="application/json" id="id-del-json">{...}</script>
- *
- * Los datos los genera PHP (json_encode) a partir de la base de datos del usuario.
- */
 (function () {
     'use strict';
 
@@ -36,7 +26,6 @@
         return currency + Math.round(value);
     }
 
-    /** Escala "bonita": máximo redondeado y 4 divisiones. */
     function niceScale(max) {
         if (max <= 0) return { max: 100, step: 25 };
         var rawStep = max / 4;
@@ -46,7 +35,6 @@
         return { max: step * 4, step: step };
     }
 
-    /** Barra con esquinas superiores redondeadas (4px) apoyada en la línea base. */
     function barPath(x, y, w, h) {
         if (h <= 0) return '';
         var r = Math.min(4, w / 2, h);
@@ -78,7 +66,6 @@
         });
     }
 
-    /* ------------------- Barras agrupadas: ingresos vs gastos ------------------- */
     function renderBars(container, data) {
         container.innerHTML = '';
         var W = container.clientWidth, H = container.clientHeight;
@@ -93,7 +80,6 @@
         var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, 'aria-hidden': 'true' }, container);
         var tip = tooltip(container);
 
-        // Líneas de cuadrícula y eje Y
         for (var v = 0; v <= scale.max + 1e-9; v += scale.step) {
             var y = pad.top + plotH - (v / scale.max) * plotH;
             el('line', { x1: pad.left, x2: W - pad.right, y1: y, y2: y, class: 'grid-line' }, svg);
@@ -113,7 +99,7 @@
 
             series.forEach(function (s, si) {
                 var h = (s.values[i] / scale.max) * plotH;
-                var x = startX + si * (barW + 2);   // 2px de separación entre barras
+                var x = startX + si * (barW + 2);
                 var d = barPath(x, pad.top + plotH - h, barW, h);
                 if (d) el('path', { d: d, fill: s.color, 'pointer-events': 'none' }, svg);
             });
@@ -124,7 +110,7 @@
             function show() {
                 svg.querySelectorAll('.hit.on').forEach(function (h) { h.classList.remove('on'); });
                 hit.classList.add('on');
-                var html = '<b>' + escapeHtml(label) + '</b>' + series.map(function (s) {
+                var html = '<b>' + escapeHtml((data.titles && data.titles[i]) || label) + '</b>' + series.map(function (s) {
                     return '<div><span><i style="background:' + s.color + '"></i>' + escapeHtml(s.name) + '</span>' + money(s.values[i], data.currency) + '</div>';
                 }).join('');
                 var top = pad.top + plotH - (Math.max(series[0].values[i], series[1].values[i]) / scale.max) * plotH;
@@ -136,7 +122,6 @@
         });
     }
 
-    /* ------------------------ Dona: gastos por categoría ------------------------ */
     function renderDonut(container, data) {
         container.innerHTML = '';
         var size = Math.min(container.clientWidth, container.clientHeight);
@@ -151,7 +136,6 @@
             var slice = (it.value / total) * Math.PI * 2;
             var path;
             if (data.items.length === 1) {
-                // Círculo completo
                 path = el('circle', { cx: cx, cy: cy, r: (R + r) / 2, fill: 'none', stroke: it.color, 'stroke-width': R - r }, svg);
             } else {
                 var a0 = angle, a1 = angle + slice;
@@ -159,7 +143,6 @@
                 var p = function (rad, a) { return (cx + rad * Math.cos(a)) + ',' + (cy + rad * Math.sin(a)); };
                 var d = 'M' + p(R, a0) + 'A' + R + ',' + R + ' 0 ' + large + ' 1 ' + p(R, a1) +
                         'L' + p(r, a1) + 'A' + r + ',' + r + ' 0 ' + large + ' 0 ' + p(r, a0) + 'Z';
-                // Borde del color de la superficie = separación de 2px entre porciones
                 path = el('path', { d: d, fill: it.color, stroke: COLORS.surface, 'stroke-width': 2, 'stroke-linejoin': 'round' }, svg);
             }
             path.style.cursor = 'pointer';
@@ -184,7 +167,6 @@
         lab.textContent = data.totalLabel;
     }
 
-    /* --------------------------------- Inicio --------------------------------- */
     var renderers = { bars: renderBars, donut: renderDonut };
     var charts = [];
 

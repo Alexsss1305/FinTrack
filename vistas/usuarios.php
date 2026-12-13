@@ -1,13 +1,4 @@
 <?php
-/**
- * ADMINISTRAR USUARIOS (exclusivo del rol 'admin').
- *
- * - require_admin() bloquea en el servidor a cualquier usuario que no sea administrador,
- *   aunque escriba la URL directamente.
- * - La eliminación usa el procedimiento sp_eliminar_usuario, que además impide borrar
- *   al propio administrador o a otros administradores. Los datos del usuario
- *   eliminado se borran en cascada (ON DELETE CASCADE).
- */
 require_once __DIR__ . '/../includes/auth.php';
 $USER = require_admin();
 
@@ -31,7 +22,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && post('action') === 'delete') {
     exit;
 }
 
-// --- Detalle de un usuario ---
 $viewId = (int) get_param('ver', '0');
 $detail = null;
 if ($viewId > 0) {
@@ -50,7 +40,6 @@ if ($viewId > 0) {
     }
 }
 
-// --- Listado con búsqueda ---
 $search = mb_substr(get_param('q'), 0, 100);
 $sql = 'SELECT u.id_usuario, u.username, u.nombre, u.email, u.rol, u.fecha_registro,
                (SELECT COUNT(*) FROM ingresos i WHERE i.id_usuario = u.id_usuario)
@@ -74,7 +63,6 @@ $pageTitle  = t('adm.title');
 $activePage = 'usuarios';
 require __DIR__ . '/../includes/header.php';
 
-/** Botón eliminar (o etiqueta "Protegido" si es el admin actual u otro admin). */
 $deleteButton = function (array $u) use ($adminId, $self): string {
     if ((int) $u['id_usuario'] === $adminId || $u['rol'] === 'admin') {
         return '<span class="tag" title="' . e(t('msg.user_protected')) . '">' . icon('lock', 'icon-sm') . e(t('adm.protected')) . '</span>';

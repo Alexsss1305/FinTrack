@@ -1,16 +1,10 @@
 <?php
-/**
- * PRESUPUESTOS: límites de gasto mensuales por categoría.
- * - Crear/actualizar: procedimiento sp_guardar_presupuesto
- * - Estado (gastado, disponible, %): procedimiento sp_estado_presupuestos
- */
-require_once __DIR__ . '/../includes/auth.php';   // protege la página
+require_once __DIR__ . '/../includes/auth.php';
 
 $uid = (int) $USER['id_usuario'];
 [$year, $month, $periodStr] = selected_period();
 $back = url('vistas/presupuestos.php') . '?mes=';
 
-/** Presupuesto del usuario actual o null. */
 function find_budget(int $id, int $uid): ?array
 {
     return db_row('SELECT * FROM presupuestos WHERE id_presupuesto = ? AND id_usuario = ?', 'ii', [$id, $uid]);
@@ -58,14 +52,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     );
                     flash('success', t('msg.updated'));
                 } else {
-                    // Crea o actualiza el límite si ya existía para esa categoría y mes
                     db_query('CALL sp_guardar_presupuesto(?, ?, ?, ?, ?)', 'iiiid', [$uid, $catId, $py, $pmo, $limit]);
                     flash('success', t('msg.saved'));
                 }
                 header('Location: ' . $back . urlencode($form['periodo']));
                 exit;
             } catch (mysqli_sql_exception $ex) {
-                // 1062: al editar, ya existe otro presupuesto para esa categoría y mes
                 $errors[] = $ex->getCode() === 1062 ? t('bud.duplicate') : t('msg.error');
             }
         }
@@ -153,7 +145,7 @@ require __DIR__ . '/../includes/header.php';
                     <?php endforeach; ?>
                 </select>
             </label>
-            <div class="grid-2">
+            <div class="grid-fit">
                 <label class="field">
                     <span><?= e(t('bud.limit')) ?></span>
                     <div class="input-prefix"><b><?= CURRENCY ?></b>

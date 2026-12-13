@@ -1,19 +1,5 @@
-/* ==========================================================================
-   FinTrack · Página de inicio (landing) animada con el scroll
-   Usa las variables de css/estilos.css (colores, fuente, botones).
-
-   Por defecto todo se ve en su estado final (sin JavaScript o con
-   "reducir movimiento"). La clase .anim en <html> activa las escenas largas
-   con contenido fijo (sticky) que js/landing.js anima según el scroll.
-
-   1. Base y cabecera   2. Moneda   3. Inicio   4. Pantalla dividida
-   5. Portal   6. Meta y contador   7. Selector y cajón   8. Cierre
-   9. Responsive
-   ========================================================================== */
-
-/* 1. BASE Y CABECERA ------------------------------------------------------ */
 html { scroll-behavior: smooth; }
-html.anim { scroll-behavior: auto; }   /* el scroll suave interfiere con las escenas */
+html.anim { scroll-behavior: auto; }
 .landing { background: var(--bg); overflow-x: hidden; }
 .landing h2 { font-size: clamp(28px, 4vw, 44px); font-weight: 800; letter-spacing: -.03em; }
 .landing .muted { font-size: 16px; }
@@ -49,7 +35,6 @@ html.anim { scroll-behavior: auto; }   /* el scroll suave interfiere con las esc
 .scene-copy.center { margin: 0 auto; text-align: center; }
 .scene-copy h2 + .muted { margin-top: 10px; }
 
-/* 2. MONEDA (estilo común) ------------------------------------------------- */
 .guide-coin, .coin3d-face, .i-dot {
     border-radius: 50%;
     background:
@@ -63,12 +48,11 @@ html.anim { scroll-behavior: auto; }   /* el scroll suave interfiere con las esc
     text-shadow: 0 1px 0 rgba(255, 255, 255, .45);
 }
 
-/* Objeto guía: oculto hasta que JS lo coloca sobre el punto de la "i" */
 .guide-coin {
     position: fixed; left: 0; top: 0; z-index: 45;
     width: 44px; height: 44px;
     display: none; pointer-events: none;
-    transform-origin: 0 0;   /* se escala desde la esquina para coincidir con su posición */
+    transform-origin: 0 0;
     will-change: transform, opacity;
     transition: opacity .3s ease;
 }
@@ -77,7 +61,6 @@ html.anim { scroll-behavior: auto; }   /* el scroll suave interfiere con las esc
 html.anim .guide-coin { display: block; }
 .guide-coin.is-hidden { opacity: 0; }
 
-/* 3. INICIO: letra-objeto ------------------------------------------------- */
 .hero {
     min-height: calc(100vh - 69px);
     display: flex; flex-direction: column; align-items: center; justify-content: center;
@@ -94,11 +77,10 @@ html.anim .guide-coin { display: block; }
 }
 .wordmark b { font-weight: 800; color: var(--accent-text); }
 
-/* La "i" se dibuja con CSS: el palo y, en lugar del punto, una moneda */
 .i-letter { position: relative; display: inline-block; width: .21em; height: .74em; margin: 0 .035em; }
 .i-stem { position: absolute; left: .045em; bottom: 0; width: .125em; height: .53em; border-radius: .02em; background: currentColor; }
 .i-dot { position: absolute; left: -.005em; bottom: .6em; width: .22em; height: .22em; }
-html.guide-ready .i-dot { visibility: hidden; }   /* la moneda guía ocupa su lugar */
+html.guide-ready .i-dot { visibility: hidden; }
 
 .hero-title { margin-top: 26px; font-size: clamp(22px, 2.6vw, 30px); font-weight: 800; letter-spacing: -.02em; }
 .hero-text { margin-top: 12px; max-width: 560px; color: var(--muted); font-size: 17px; }
@@ -119,7 +101,6 @@ html.guide-ready .i-dot { visibility: hidden; }   /* la moneda guía ocupa su lu
 }
 @keyframes rueda { 0%, 100% { transform: translateY(0); opacity: 1; } 60% { transform: translateY(12px); opacity: 0; } }
 
-/* Escenas: por defecto altura normal; con .anim se alargan y su contenido queda fijo */
 .scene { position: relative; }
 .scene-sticky { padding: 80px clamp(16px, 5vw, 64px); }
 html.anim .scene-split  { height: 420vh; }
@@ -131,7 +112,6 @@ html.anim .scene-sticky {
     padding-top: 90px; padding-bottom: 40px;
 }
 
-/* 4. PANTALLA DIVIDIDA + GIRO REALISTA -------------------------------------- */
 .split { display: flex; flex-direction: column; gap: 28px; }
 .split-top { display: flex; flex-direction: column; gap: 22px; }
 html.anim .split-top { flex: 1 1 50%; justify-content: space-between; min-height: 0; }
@@ -143,7 +123,6 @@ html.anim .split-bottom { flex: 1 1 50%; display: flex; align-items: center; min
     background: repeating-linear-gradient(90deg, var(--line) 0 18px, transparent 18px 30px);
 }
 
-/* Moneda 3D: varias capas apiladas en Z dan el grosor del canto */
 .coin3d {
     --d: 104px;
     position: absolute; left: 0; bottom: 20px;
@@ -162,7 +141,7 @@ html.anim .split-bottom { flex: 1 1 50%; display: flex; align-items: center; min
 .coin3d-layer:nth-child(6) { transform: translateZ(4px); }
 .coin3d-layer:nth-child(7) { transform: translateZ(5px); }
 .coin3d-face { transform: translateZ(6px); font-size: 48px; }
-.coin3d-face::before {   /* aro interior grabado */
+.coin3d-face::before {
     content: ""; position: absolute; inset: 9px; border-radius: 50%;
     border: 2px dashed rgba(138, 90, 0, .45);
 }
@@ -170,7 +149,7 @@ html.anim .split-bottom { flex: 1 1 50%; display: flex; align-items: center; min
 .strip {
     list-style: none; margin: 0; padding: 0;
     display: flex; gap: 20px;
-    overflow-x: auto; padding-bottom: 12px;          /* sin animación: se desliza a mano */
+    overflow-x: auto; padding-bottom: 12px;
 }
 html.anim .strip { overflow: visible; padding-bottom: 0; will-change: transform; }
 .strip-card {
@@ -188,7 +167,6 @@ html.anim .strip { overflow: visible; padding-bottom: 0; will-change: transform;
 .strip-card h3 { font-size: 20px; font-weight: 800; }
 .strip-card p { color: var(--ink-2); }
 
-/* Al pasar el cursor (o con Tab) la tarjeta se amplía y despliega su lista */
 .strip { align-items: center; }
 .strip-card {
     transition: transform .3s cubic-bezier(.2, .8, .2, 1), opacity .3s ease, border-color .3s ease, box-shadow .3s ease;
@@ -210,9 +188,8 @@ html.anim .strip { overflow: visible; padding-bottom: 0; will-change: transform;
 }
 .strip-card:hover .strip-more, .strip-card:focus-visible .strip-more { grid-template-rows: 1fr; }
 .strip:hover .strip-card:not(:hover) { opacity: .55; }
-@media (hover: none) { .strip-more { grid-template-rows: 1fr; } }   /* táctil: lista siempre visible */
+@media (hover: none) { .strip-more { grid-template-rows: 1fr; } }
 
-/* 5. PORTAL ----------------------------------------------------------------- */
 .portal { display: grid; contain: layout paint; }
 .portal-outside, .portal-inside {
     display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 30px;
@@ -248,7 +225,7 @@ html.anim .portal-dark { display: block; position: absolute; inset: 0; backgroun
 .mini-pair { flex: 1; width: 100%; display: flex; align-items: flex-end; justify-content: center; gap: 4px; }
 .mini-pair i {
     width: min(16px, 40%); border-radius: 5px 5px 2px 2px;
-    transform: scaleY(var(--g, 1)); transform-origin: bottom;   /* crecen al entrar a la alcancía */
+    transform: scaleY(var(--g, 1)); transform-origin: bottom;
 }
 .mini-bars small { font-size: 11px; color: var(--muted); text-transform: capitalize; }
 .bar-in { background: var(--income); }
@@ -258,7 +235,6 @@ html.anim .portal-dark { display: block; position: absolute; inset: 0; backgroun
 .mini-budget-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; font-size: 13.5px; font-weight: 600; }
 .mini-budget .status { font-size: 11.5px; }
 .mini-budget .progress > span { width: calc(var(--w) * var(--g, 1)); }
-/* 6. META: construcción progresiva + contador ------------------------------- */
 .goal { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(24px, 6vw, 90px); }
 .goal-stack { position: relative; height: 430px; width: 100%; max-width: 420px; justify-self: center; }
 .stack-coin {
@@ -269,7 +245,7 @@ html.anim .portal-dark { display: block; position: absolute; inset: 0; backgroun
     box-shadow: 0 3px 0 #8a5d0b, 0 8px 14px rgba(0, 0, 0, .3);
     transition: transform .35s cubic-bezier(.2, .9, .3, 1.3), opacity .25s ease;
 }
-.stack-coin::before {   /* cara superior de la moneda */
+.stack-coin::before {
     content: ""; position: absolute; inset: 2px 4px 9px; border-radius: 50%;
     background: radial-gradient(circle at 40% 35%, #fff1bf, #f2c14e 45%, #d9a136);
 }
@@ -309,7 +285,6 @@ html.anim .stack-coin.detailed .stack-detail { opacity: 1; transform: translateY
 .milestones li.reached .milestone-dot { background: var(--accent); border-color: var(--accent); color: #fff; }
 .milestones li.just-reached .milestone-dot { transform: scale(1.25); }
 
-/* 7. SELECTOR Y CAJÓN ------------------------------------------------------- */
 .selector { padding: 110px clamp(16px, 5vw, 64px) 90px; }
 .blocks {
     display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px;
@@ -331,7 +306,6 @@ html.anim .stack-coin.detailed .stack-detail { opacity: 1; transform: translateY
     opacity: 0; transform: translateY(6px);
     transition: opacity .2s ease, transform .2s ease;
 }
-/* Se ilumina y muestra su nombre al pasar el ratón (o con el teclado) */
 .block:hover, .block:focus-visible, .block[aria-expanded="true"] {
     transform: translateY(-3px);
     border-color: var(--c);
@@ -341,9 +315,8 @@ html.anim .stack-coin.detailed .stack-detail { opacity: 1; transform: translateY
     box-shadow: 0 0 0 1px var(--c), 0 14px 40px color-mix(in srgb, var(--c) 40%, transparent);
 }
 .block:hover .block-name, .block:focus-visible .block-name, .block[aria-expanded="true"] .block-name { opacity: 1; transform: none; }
-@media (hover: none) { .block-name { opacity: 1; transform: none; } }   /* en pantallas táctiles siempre visibles */
+@media (hover: none) { .block-name { opacity: 1; transform: none; } }
 
-/* El cajón se abre animando la altura (grid 0fr → 1fr) */
 .drawer {
     display: grid; grid-template-rows: 0fr;
     max-width: 880px; margin: 0 auto;
@@ -372,7 +345,6 @@ html.anim .stack-coin.detailed .stack-detail { opacity: 1; transform: translateY
 .drawer-tip { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 12px; padding: 14px; border-radius: 12px; background: var(--accent-soft); }
 .drawer-tip .icon { color: var(--accent-text); margin-top: 3px; }
 
-/* 8. CIERRE ------------------------------------------------------------------ */
 .cta {
     text-align: center; padding: 100px 20px;
     background: radial-gradient(ellipse 50% 60% at 50% 100%, rgba(16, 140, 128, .2), transparent 70%);
@@ -385,8 +357,6 @@ html.anim .stack-coin.detailed .stack-detail { opacity: 1; transform: translateY
 }
 .integrantes { color: var(--ink-2); font-weight: 700; }
 
-/* 9. RESPONSIVE --------------------------------------------------------------- */
-/* Pantallas de poca altura (laptops pequeñas): la pantalla dividida se compacta para que todo quepa */
 @media (max-height: 780px) {
     html.anim .scene-sticky { padding-top: 78px; padding-bottom: 16px; }
     .split { gap: 14px; }
@@ -411,7 +381,7 @@ html.anim .stack-coin.detailed .stack-detail { opacity: 1; transform: translateY
 }
 @media (max-width: 600px) {
     .land-header { gap: 10px; }
-    .land-header .brand-name { display: none; }   /* solo el ícono, para que quepan idioma y botón */
+    .land-header .brand-name { display: none; }
     .blocks { grid-template-columns: repeat(2, 1fr); }
     .drawer-card dl { grid-template-columns: 1fr; }
     .coin3d { --d: 76px; }

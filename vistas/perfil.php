@@ -1,14 +1,5 @@
 <?php
-/**
- * PERFIL DE USUARIO
- *
- * Campos editables: nombre, correo, idioma preferido y contraseña.
- * La LLAVE PRIMARIA (id_usuario) y el nombre de usuario NO se pueden modificar:
- *   - en el formulario se muestran deshabilitados (solo lectura), y
- *   - en el backend el UPDATE nunca incluye esas columnas; el id se toma
- *     de la sesión, jamás de los datos enviados por el formulario.
- */
-require_once __DIR__ . '/../includes/auth.php';   // protege la página
+require_once __DIR__ . '/../includes/auth.php';
 
 $uid  = (int) $USER['id_usuario'];
 $self = url('vistas/perfil.php');
@@ -87,7 +78,6 @@ require __DIR__ . '/../includes/header.php';
 
 <div class="profile-grid">
     <div class="profile-side">
-    <!-- Tarjeta de identidad -->
     <section class="card profile-card">
         <span class="avatar avatar-xl"><?= e(initials($USER['nombre'])) ?></span>
         <h3><?= e($USER['nombre']) ?></h3>
@@ -105,7 +95,6 @@ require __DIR__ . '/../includes/header.php';
         </ul>
     </section>
 
-    <!-- Cerrar sesión (POST + CSRF, igual que en el menú lateral) -->
     <section class="card session-card">
         <header class="card-head"><h3><?= icon('logout', 'icon-sm') ?><?= e(t('prof.session')) ?></h3></header>
         <p class="muted small"><?= e(t('prof.session_text')) ?></p>
@@ -117,7 +106,6 @@ require __DIR__ . '/../includes/header.php';
     </div>
 
     <div class="stack">
-        <!-- Datos personales -->
         <section class="card">
             <header class="card-head"><h3><?= icon('user', 'icon-sm') ?><?= e(t('prof.personal')) ?></h3></header>
             <form method="post" class="form" action="<?= $self ?>">
@@ -126,16 +114,10 @@ require __DIR__ . '/../includes/header.php';
 
                 <div class="readonly-box">
                     <p class="small muted"><?= icon('lock', 'icon-sm') ?><?= e(t('prof.readonly')) ?></p>
-                    <div class="grid-2">
-                        <label class="field">
-                            <span><?= e(t('prof.user_id')) ?></span>
-                            <input type="text" value="<?= (int) $USER['id_usuario'] ?>" disabled>
-                        </label>
-                        <label class="field">
-                            <span><?= e(t('auth.username')) ?></span>
-                            <input type="text" value="<?= e($USER['username']) ?>" disabled>
-                        </label>
-                    </div>
+                    <label class="field">
+                        <span><?= e(t('auth.username')) ?></span>
+                        <input type="text" value="<?= e($USER['username']) ?>" disabled>
+                    </label>
                 </div>
 
                 <div class="grid-2">
@@ -161,7 +143,6 @@ require __DIR__ . '/../includes/header.php';
             </form>
         </section>
 
-        <!-- Contraseña -->
         <section class="card">
             <header class="card-head"><h3><?= icon('lock', 'icon-sm') ?><?= e(t('prof.change_password')) ?></h3></header>
             <form method="post" class="form" action="<?= $self ?>">

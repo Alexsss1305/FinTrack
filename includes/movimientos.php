@@ -1,16 +1,4 @@
 <?php
-/**
- * Módulo compartido de INGRESOS y GASTOS (CRUD completo).
- *
- * vistas/ingresos.php y vistas/gastos.php solo definen $TIPO ('ingreso' | 'gasto')
- * e incluyen este archivo, así la lógica no se duplica.
- *
- * - Alta: procedimiento almacenado sp_registrar_ingreso / sp_registrar_gasto.
- * - Edición y borrado: consultas preparadas que SIEMPRE filtran por id_usuario,
- *   de modo que nadie puede modificar registros de otro usuario.
- *
- * Requiere: includes/auth.php ya incluido ($USER disponible).
- */
 
 $CONFIGS = [
     'ingreso' => [
@@ -34,17 +22,14 @@ $CONFIGS = [
 ];
 $cfg = $CONFIGS[$TIPO];
 $uid = (int) $USER['id_usuario'];
-$k   = 'mov.' . $cfg['key'] . '.';     // prefijo de traducciones
-// Nombres de tabla/columna provienen de la lista blanca $CONFIGS, nunca del usuario.
+$k   = 'mov.' . $cfg['key'] . '.';
 $T = $cfg['table'];
 $PK = $cfg['pk'];
 
-/** Busca un movimiento del usuario actual (o null si no existe / no es suyo). */
 $findOwned = function (int $id) use ($T, $PK, $uid): ?array {
     return db_row("SELECT * FROM $T WHERE $PK = ? AND id_usuario = ?", 'ii', [$id, $uid]);
 };
 
-/* ---------------------------- Acciones POST ---------------------------- */
 $form = ['id' => 0, 'descripcion' => '', 'monto' => '', 'fecha' => date('Y-m-d'), 'id_categoria' => ''];
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -54,7 +39,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($action === 'delete') {
         $deleted = db_exec("DELETE FROM $T WHERE $PK = ? AND id_usuario = ?", 'ii', [$id, $uid]);
         flash($deleted ? 'success' : 'error', $deleted ? t('msg.deleted') : t('msg.not_found'));
-        header('Location: ' . url($cfg['page']) . '?' . http_build_query(['mes' => post('mes', date('Y-m'))]));
+        header('Location: ' . url($cfg['page']) . '?' . http_build_query(['mes' => post('mes', date('Y-m')), 'hasta' => post('hasta')]));
         exit;
     }
 
@@ -86,7 +71,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 );
                 flash('success', t('msg.updated'));
             } else {
-                // Alta mediante procedimiento almacenado
                 $res = db_query(
                     "CALL {$cfg['proc']}(?, ?, ?, ?, ?)",
                     'iisds',
@@ -104,7 +88,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
-/* ------------------------------ Edición ------------------------------- */
 $editId = (int) get_param('edit', '0');
 if ($editId > 0 && $_SERVER['REQUEST_METHOD'] !== 'POST') {
     $row = $findOwned($editId);
@@ -122,9 +105,13 @@ if ($editId > 0 && $_SERVER['REQUEST_METHOD'] !== 'POST') {
 }
 $editing = $form['id'] > 0;
 
-/* ------------------------------ Filtros ------------------------------- */
 $allMonths = get_param('mes') === 'all';
 [$year, $month, $periodStr] = selected_period();
+[$year2, $month2, $hastaStr] = get_param('hasta') !== '' ? selected_period('hasta') : [$year, $month, $periodStr];
+if ($hastaStr < $periodStr) {
+    [$year, $month, $periodStr, $year2, $month2, $hastaStr] = [$year2, $month2, $hastaStr, $year, $month, $periodStr];
+}
+$isRange   = !$allMonths && $hastaStr !== $periodStr;
 $filterCat = (int) get_param('cat', '0');
 $search    = mb_substr(get_param('q'), 0, 100);
 
@@ -132,9 +119,9 @@ $where  = ['m.id_usuario = ?'];
 $types  = 'i';
 $params = [$uid];
 if (!$allMonths) {
-    $where[] = 'YEAR(m.fecha) = ? AND MONTH(m.fecha) = ?';
-    $types  .= 'ii';
-    array_push($params, $year, $month);
+    $where[] = 'm.fecha >= ? AND m.fecha < ?';
+    $types  .= 'ss';
+    array_push($params, $periodStr . '-01', date('Y-m-d', strtotime($hastaStr . '-01 +1 month')));
 }
 if ($filterCat > 0) {
     $where[] = 'm.id_categoria = ?';
@@ -170,9 +157,9 @@ arsort($byCategory);
 $topCategory = $byCategory ? array_key_first($byCategory) : '—';
 
 $categories = user_categories($uid, $TIPO);
-$periodLabel = $allMonths ? t('mov.all_months') : format_period($year, $month);
+$periodLabel = $allMonths ? t('mov.all_months')
+    : ($isRange ? format_period($year, $month) . ' – ' . format_period($year2, $month2) : format_period($year, $month));
 
-/* ------------------------------- Vista -------------------------------- */
 $pageTitle  = t($k . 'title');
 $activePage = $cfg['active'];
 require __DIR__ . '/header.php';
@@ -201,7 +188,6 @@ require __DIR__ . '/header.php';
 </section>
 
 <div class="layout-split">
-    <!-- Formulario de alta / edición -->
     <section class="card form-card <?= $editing ? 'is-editing' : '' ?>" id="form">
         <header class="card-head">
             <h3><?= icon($editing ? 'edit' : 'plus', 'icon-sm') ?><?= e(t($k . ($editing ? 'edit' : 'new'))) ?></h3>
@@ -248,7 +234,6 @@ require __DIR__ . '/header.php';
         </form>
     </section>
 
-    <!-- Listado con filtros -->
     <section class="card">
         <header class="card-head">
             <h3><?= e(t($k . 'list')) ?></h3>
@@ -256,9 +241,13 @@ require __DIR__ . '/header.php';
         </header>
 
         <form method="get" class="filters" action="<?= url($cfg['page']) ?>">
-            <label class="field field-inline">
-                <span class="sr-only"><?= e(t('common.month')) ?></span>
+            <label class="field field-inline field-month">
+                <span><?= e(t('common.from')) ?></span>
                 <input type="month" name="mes" value="<?= $allMonths ? '' : e($periodStr) ?>" data-autosubmit>
+            </label>
+            <label class="field field-inline field-month">
+                <span><?= e(t('common.to')) ?></span>
+                <input type="month" name="hasta" value="<?= $allMonths ? '' : e($hastaStr) ?>" data-autosubmit>
             </label>
             <label class="field field-inline">
                 <span class="sr-only"><?= e(t('common.category')) ?></span>
@@ -313,7 +302,8 @@ require __DIR__ . '/header.php';
                                     <?= csrf_field() ?>
                                     <input type="hidden" name="action" value="delete">
                                     <input type="hidden" name="id" value="<?= (int) $r['id'] ?>">
-                                    <input type="hidden" name="mes" value="<?= e(substr($r['fecha'], 0, 7)) ?>">
+                                    <input type="hidden" name="mes" value="<?= $allMonths ? 'all' : e($periodStr) ?>">
+                                    <input type="hidden" name="hasta" value="<?= $isRange ? e($hastaStr) : '' ?>">
                                     <button type="submit" class="icon-btn icon-btn-danger" title="<?= e(t('common.delete')) ?>" aria-label="<?= e(t('common.delete')) ?>"><?= icon('trash') ?></button>
                                 </form>
                             </td>

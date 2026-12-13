@@ -1,13 +1,9 @@
 <?php
-/**
- * CATEGORÍAS: las predefinidas (id_usuario NULL) son de solo lectura;
- * el usuario puede crear, editar y eliminar las suyas.
- */
-require_once __DIR__ . '/../includes/auth.php';   // protege la página
+require_once __DIR__ . '/../includes/auth.php';
 
 $uid  = (int) $USER['id_usuario'];
 $self = url('vistas/categorias.php');
-$palette = ['#17a597', '#e76624', '#338ced', '#d28e05', '#e24d8b', '#0aac23', '#9887ef', '#eb6263']; // validada para el tema grafito
+$palette = ['#17a597', '#e76624', '#338ced', '#d28e05', '#e24d8b', '#0aac23', '#9887ef', '#eb6263'];
 
 function find_own_category(int $id, int $uid): ?array
 {
@@ -57,7 +53,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if (!$errors) {
             try {
                 if ($existing) {
-                    // El tipo no se cambia: evitaría que un gasto quede con categoría de ingreso
                     db_exec('UPDATE categorias SET nombre = ?, color = ? WHERE id_categoria = ? AND id_usuario = ?',
                         'ssii', [$form['nombre'], $form['color'], $id, $uid]);
                     flash('success', t('msg.updated'));
@@ -88,7 +83,6 @@ if ($editId > 0 && $_SERVER['REQUEST_METHOD'] !== 'POST') {
 }
 $editing = $form['id'] > 0;
 
-// Número de movimientos por categoría (solo del usuario actual)
 $usage = [];
 foreach (db_query(
     'SELECT id_categoria, COUNT(*) AS n FROM (

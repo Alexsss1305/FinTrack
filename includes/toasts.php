@@ -1,5 +1,4 @@
 <?php
-/** Notificaciones visuales (éxito / error / aviso) a partir de los mensajes flash. */
 $toastIcons = ['success' => 'check-circle', 'error' => 'x-circle', 'warning' => 'alert', 'info' => 'info'];
 ?>
 <div class="toasts" aria-live="polite">

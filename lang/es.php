@@ -1,7 +1,5 @@
 <?php
-/** Textos en Español */
 return [
-    // --- General ---
     'app.tagline'          => 'Tus finanzas personales, bajo control',
     'lang.name'            => 'Español',
     'lang.switch'          => 'Idioma',
@@ -25,6 +23,8 @@ return [
     'common.clear'         => 'Limpiar',
     'common.search'        => 'Buscar',
     'common.month'         => 'Mes',
+    'common.from'          => 'Desde',
+    'common.to'            => 'Hasta',
     'common.total'         => 'Total',
     'common.records'       => '{n} registros',
     'common.uncategorized' => 'Sin categoría',
@@ -41,7 +41,6 @@ return [
     'common.yes'           => 'Sí',
     'common.no'            => 'No',
 
-    // --- Navegación ---
     'nav.main'             => 'Principal',
     'nav.management'       => 'Gestión',
     'nav.admin'            => 'Administración',
@@ -61,13 +60,14 @@ return [
     'role.admin'           => 'Administrador',
     'role.usuario'         => 'Usuario',
 
-    // --- Autenticación ---
     'auth.login_title'     => 'Inicia sesión',
     'auth.login_subtitle'  => 'Bienvenido de nuevo. Ingresa tus credenciales para continuar.',
     'auth.user_or_email'   => 'Usuario o correo',
     'auth.username'        => 'Nombre de usuario',
     'auth.password'        => 'Contraseña',
     'auth.password_confirm'=> 'Confirmar contraseña',
+    'auth.show_password'   => 'Mostrar contraseña',
+    'auth.hide_password'   => 'Ocultar contraseña',
     'auth.full_name'       => 'Nombre completo',
     'auth.email'           => 'Correo electrónico',
     'auth.login_btn'       => 'Entrar',
@@ -86,7 +86,6 @@ return [
     'auth.hero_point2'     => 'Alertas cuando superas un presupuesto',
     'auth.hero_point3'     => 'Metas de ahorro con progreso visual',
 
-    // --- Mensajes ---
     'msg.csrf'             => 'La sesión del formulario expiró. Inténtalo de nuevo.',
     'msg.login_required'   => 'Inicia sesión para acceder a FinTrack.',
     'msg.account_gone'     => 'Tu cuenta ya no existe. Contacta al administrador.',
@@ -119,7 +118,6 @@ return [
     'msg.user_protected'   => 'No puedes eliminar tu propia cuenta ni a otro administrador.',
     'msg.error'            => 'Ocurrió un error inesperado. Inténtalo de nuevo.',
 
-    // --- Categorías predefinidas ---
     'cat.salary'           => 'Salario',
     'cat.freelance'        => 'Trabajo independiente',
     'cat.investments'      => 'Inversiones',
@@ -136,7 +134,6 @@ return [
     'cat.other_expense'    => 'Otros gastos',
     'cat.others'           => 'Otras',
 
-    // --- Dashboard ---
     'dash.greeting'        => 'Hola, {name}',
     'dash.subtitle'        => 'Este es el resumen de tus finanzas al {date}.',
     'dash.balance'         => 'Saldo disponible',
@@ -151,7 +148,7 @@ return [
     'dash.month_savings'   => 'Aportado a ahorros',
     'dash.month_net'       => 'Balance del mes',
     'dash.savings_rate'    => 'Tasa de ahorro',
-    'dash.chart_trend'     => 'Ingresos vs. gastos',
+    'dash.chart_trend'     => 'Ingresos vs gastos',
     'dash.chart_trend_sub' => 'Últimos 6 meses',
     'dash.chart_categories'=> 'Gastos por categoría',
     'dash.chart_cat_sub'   => '{period}',
@@ -168,7 +165,6 @@ return [
     'chart.expense'        => 'Gastos',
     'chart.total'          => 'Total',
 
-    // --- Ingresos / Gastos (módulo de movimientos) ---
     'mov.income.title'     => 'Ingresos',
     'mov.income.subtitle'  => 'Registra y consulta todo el dinero que recibes.',
     'mov.income.new'       => 'Registrar ingreso',
@@ -194,7 +190,6 @@ return [
     'mov.average'          => 'Promedio',
     'mov.top_category'     => 'Categoría principal',
 
-    // --- Presupuestos ---
     'bud.title'            => 'Presupuestos',
     'bud.subtitle'         => 'Define límites de gasto mensuales por categoría y vigila tu avance.',
     'bud.new'              => 'Nuevo presupuesto',
@@ -217,7 +212,6 @@ return [
     'bud.period'           => 'Período',
     'bud.duplicate'        => 'Ya existe un presupuesto para esa categoría en ese mes.',
 
-    // --- Ahorros ---
     'sav.title'            => 'Metas de ahorro',
     'sav.subtitle'         => 'Fija objetivos, registra aportaciones y mira cómo crece tu progreso.',
     'sav.new'              => 'Nueva meta',
@@ -249,7 +243,6 @@ return [
     'sav.contribution_saved' => 'Aportación registrada correctamente.',
     'sav.balance_note'     => 'Las aportaciones se descuentan de tu saldo disponible.',
 
-    // --- Categorías ---
     'cat.title'            => 'Categorías',
     'cat.subtitle'         => 'Usa las categorías predefinidas o crea las tuyas para ingresos y gastos.',
     'cat.new'              => 'Nueva categoría',
@@ -263,12 +256,10 @@ return [
     'cat.confirm'          => 'Se eliminará la categoría «{name}».',
     'cat.type_locked'      => 'El tipo no puede cambiarse una vez creada la categoría.',
 
-    // --- Perfil ---
     'prof.title'           => 'Mi perfil',
     'prof.subtitle'        => 'Consulta y actualiza tu información personal.',
     'prof.account'         => 'Datos de la cuenta',
-    'prof.user_id'         => 'ID de usuario (llave primaria)',
-    'prof.readonly'        => 'Identificadores de la cuenta: no se pueden modificar.',
+    'prof.readonly'        => 'El nombre de usuario no se puede modificar.',
     'prof.personal'        => 'Información personal',
     'prof.language'        => 'Idioma preferido',
     'prof.security'        => 'Seguridad',
@@ -284,7 +275,6 @@ return [
     'prof.session'         => 'Sesión',
     'prof.session_text'    => 'Cierra tu sesión de FinTrack en este dispositivo.',
 
-    // --- Administración ---
     'adm.title'            => 'Administrar usuarios',
     'adm.subtitle'         => 'Consulta los usuarios registrados y elimina cuentas cuando sea necesario.',
     'adm.total_users'      => 'Usuarios registrados',
@@ -303,7 +293,6 @@ return [
     'adm.custom_categories'=> 'Categorías propias',
     'adm.privacy_note'     => 'Por privacidad, el administrador solo ve la cantidad de registros, no los montos.',
 
-    // --- Página de inicio (landing) ---
     'land.title'           => 'Tus finanzas personales, bajo control',
     'land.nav_how'         => 'Cómo funciona',
     'land.nav_goal'        => 'Metas',
@@ -332,7 +321,7 @@ return [
     'land.mod_budget_list' => ['Un límite por categoría para cada mes', 'Tres estados: en control, cerca del límite o superado', 'Alerta en el dashboard si te pasas'],
     'land.mod_savings_list' => ['Monto objetivo y fecha límite opcional', 'Registra cada aporte con una nota', 'Barra de progreso hasta cumplir la meta'],
     'land.mod_categories_list' => ['14 categorías predefinidas para empezar', 'Crea las tuyas para ingresos o gastos', 'Elige un color para reconocerlas en los gráficos'],
-    'land.mod_dashboard_list' => ['Tu saldo disponible siempre al día', 'Ingresos vs. gastos de los últimos 6 meses', 'Gastos por categoría y últimos movimientos'],
+    'land.mod_dashboard_list' => ['Tu saldo disponible siempre al día', 'Ingresos vs gastos de los últimos 6 meses', 'Gastos por categoría y últimos movimientos'],
     'land.hover_hint'      => 'Pasa el cursor sobre una tarjeta para ver más.',
     'land.portal_kicker'   => '2 · Ahorra',
     'land.portal_title'    => 'Todo empieza al guardar el primer dólar',
@@ -389,7 +378,6 @@ return [
     'land.footer_by'       => 'Desarrollado por',
     'land.footer_course'   => 'Proyecto semestral · Desarrollo Web',
 
-    // --- Primeros pasos (dashboard) ---
     'start.title'          => 'Primeros pasos',
     'start.subtitle'       => 'Completa estos pasos para sacarle provecho a FinTrack.',
     'start.progress'       => '{done} de {total} completados',
@@ -400,11 +388,9 @@ return [
     'start.go'             => 'Ir',
     'start.done'           => 'Hecho',
 
-    // --- Usuarios de prueba (login) ---
     'demo.title'           => 'Usuarios de prueba',
     'demo.user'            => 'usuario con datos',
     'demo.empty'           => 'cuenta nueva',
     'demo.admin'           => 'administrador',
     'demo.use'             => 'Usar',
-    'demo.hint'            => 'Si no aparecen, carga database/datos_prueba.sql.',
 ];

@@ -1,14 +1,3 @@
--- =====================================================================
---  FinTrack - Administrador de finanzas personales
---  Script de creación de la base de datos `fintrack`
---  Motor: MySQL / MariaDB (XAMPP)  ·  Importar desde phpMyAdmin (pestaña Importar)
---
---  Contenido:
---    1. Base de datos y tablas (PK, FK, restricciones, integridad referencial)
---    2. Datos iniciales: usuario administrador y categorías predefinidas
---    3. Procedimientos almacenados (invocados desde PHP con CALL)
--- =====================================================================
-
 SET NAMES utf8mb4;
 SET time_zone = '-05:00';
 
@@ -18,7 +7,6 @@ CREATE DATABASE IF NOT EXISTS fintrack
 
 USE fintrack;
 
--- Se eliminan en orden inverso a las dependencias (reinstalación limpia)
 SET FOREIGN_KEY_CHECKS = 0;
 DROP TABLE IF EXISTS aportaciones_ahorro;
 DROP TABLE IF EXISTS metas_ahorro;
@@ -29,12 +17,6 @@ DROP TABLE IF EXISTS categorias;
 DROP TABLE IF EXISTS usuarios;
 SET FOREIGN_KEY_CHECKS = 1;
 
--- ---------------------------------------------------------------------
--- 1. TABLAS
--- ---------------------------------------------------------------------
-
--- Usuarios. PK = id_usuario (inmutable). `username` también es inmutable:
--- el perfil solo permite cambiar nombre, correo, contraseña e idioma.
 CREATE TABLE usuarios (
   id_usuario      INT UNSIGNED NOT NULL AUTO_INCREMENT,
   username        VARCHAR(30)  NOT NULL,
@@ -50,9 +32,6 @@ CREATE TABLE usuarios (
   CONSTRAINT chk_usuarios_idioma CHECK (idioma IN ('es','en'))
 ) ENGINE=InnoDB;
 
--- Categorías. id_usuario NULL = categoría predefinida (global, visible para todos);
--- id_usuario con valor = categoría propia de ese usuario.
--- `clave` identifica las predefinidas para traducirlas (lang/es.php, lang/en.php).
 CREATE TABLE categorias (
   id_categoria  INT UNSIGNED NOT NULL AUTO_INCREMENT,
   id_usuario    INT UNSIGNED NULL,
@@ -101,7 +80,6 @@ CREATE TABLE gastos (
   CONSTRAINT chk_gastos_monto CHECK (monto > 0)
 ) ENGINE=InnoDB;
 
--- Presupuesto mensual por categoría de gasto (uno por categoría y mes).
 CREATE TABLE presupuestos (
   id_presupuesto  INT UNSIGNED NOT NULL AUTO_INCREMENT,
   id_usuario      INT UNSIGNED NOT NULL,
@@ -133,7 +111,6 @@ CREATE TABLE metas_ahorro (
   CONSTRAINT chk_metas_objetivo CHECK (monto_objetivo > 0)
 ) ENGINE=InnoDB;
 
--- Aportaciones a una meta. El dueño se obtiene a través de la meta.
 CREATE TABLE aportaciones_ahorro (
   id_aportacion  INT UNSIGNED NOT NULL AUTO_INCREMENT,
   id_meta        INT UNSIGNED NOT NULL,
@@ -148,17 +125,10 @@ CREATE TABLE aportaciones_ahorro (
   CONSTRAINT chk_aportaciones_monto CHECK (monto > 0)
 ) ENGINE=InnoDB;
 
--- ---------------------------------------------------------------------
--- 2. DATOS INICIALES
--- ---------------------------------------------------------------------
-
--- Administrador: usuario `admin`, contraseña `adminX1473`
--- (almacenada con password_hash(PASSWORD_DEFAULT) / bcrypt, nunca en texto plano)
 INSERT INTO usuarios (username, nombre, email, password_hash, rol, idioma) VALUES
 ('admin', 'Administrador', 'admin@fintrack.local',
  '$2y$12$fblcjv1BEW4TLAoB/aOLDOBmHoBkNr7fS1xsjFgJwaCGiNbdhQX8C', 'admin', 'es');
 
--- Categorías predefinidas (globales)
 INSERT INTO categorias (id_usuario, clave, nombre, tipo, color) VALUES
 (NULL, 'salary',        'Salario',          'ingreso', '#338ced'),
 (NULL, 'freelance',     'Trabajo independiente', 'ingreso', '#17a597'),
@@ -175,12 +145,6 @@ INSERT INTO categorias (id_usuario, clave, nombre, tipo, color) VALUES
 (NULL, 'shopping',      'Compras',          'gasto',   '#0aac23'),
 (NULL, 'other_expense', 'Otros gastos',     'gasto',   '#8a94a6');
 
--- ---------------------------------------------------------------------
--- 3. PROCEDIMIENTOS ALMACENADOS
---    En phpMyAdmin este archivo se importa tal cual (reconoce DELIMITER).
---    Desde PHP se invocan con sentencias preparadas:  CALL sp_nombre(?, ?, ...)
--- ---------------------------------------------------------------------
-
 DROP PROCEDURE IF EXISTS sp_registrar_usuario;
 DROP PROCEDURE IF EXISTS sp_registrar_ingreso;
 DROP PROCEDURE IF EXISTS sp_registrar_gasto;
@@ -192,8 +156,6 @@ DROP PROCEDURE IF EXISTS sp_eliminar_usuario;
 
 DELIMITER $$
 
--- Registra un usuario nuevo con rol 'usuario'. El hash llega ya calculado desde PHP.
--- Uso PHP: CALL sp_registrar_usuario(?, ?, ?, ?, ?)
 CREATE PROCEDURE sp_registrar_usuario(
   IN p_username VARCHAR(30),
   IN p_nombre   VARCHAR(100),
@@ -206,9 +168,6 @@ BEGIN
   VALUES (p_username, p_nombre, p_email, p_hash, 'usuario', p_idioma);
 END$$
 
--- Registra un ingreso. Solo inserta si la categoría es de tipo 'ingreso' y es
--- global o pertenece al mismo usuario. Devuelve `filas` (1 = insertado, 0 = rechazado).
--- Uso PHP: CALL sp_registrar_ingreso(?, ?, ?, ?, ?)
 CREATE PROCEDURE sp_registrar_ingreso(
   IN p_id_usuario   INT UNSIGNED,
   IN p_id_categoria INT UNSIGNED,
@@ -226,8 +185,6 @@ BEGIN
   SELECT ROW_COUNT() AS filas;
 END$$
 
--- Registra un gasto (mismas reglas que sp_registrar_ingreso, con tipo 'gasto').
--- Uso PHP: CALL sp_registrar_gasto(?, ?, ?, ?, ?)
 CREATE PROCEDURE sp_registrar_gasto(
   IN p_id_usuario   INT UNSIGNED,
   IN p_id_categoria INT UNSIGNED,
@@ -245,8 +202,6 @@ BEGIN
   SELECT ROW_COUNT() AS filas;
 END$$
 
--- Registra una aportación solo si la meta pertenece al usuario. Devuelve `filas`.
--- Uso PHP: CALL sp_registrar_aportacion(?, ?, ?, ?, ?)
 CREATE PROCEDURE sp_registrar_aportacion(
   IN p_id_usuario INT UNSIGNED,
   IN p_id_meta    INT UNSIGNED,
@@ -262,9 +217,6 @@ BEGIN
   SELECT ROW_COUNT() AS filas;
 END$$
 
--- Resumen financiero del usuario: totales históricos y del mes indicado.
--- saldo = ingresos - gastos - aportaciones a metas de ahorro.
--- Uso PHP: CALL sp_resumen_financiero(?, ?, ?)   -- (id_usuario, año, mes)
 CREATE PROCEDURE sp_resumen_financiero(
   IN p_id_usuario INT UNSIGNED,
   IN p_anio       SMALLINT,
@@ -296,8 +248,6 @@ BEGIN
       WHERE m.id_usuario = p_id_usuario AND YEAR(a.fecha) = p_anio AND MONTH(a.fecha) = p_mes) AS ahorros_mes;
 END$$
 
--- Estado de los presupuestos de un mes: límite, gastado, disponible y porcentaje.
--- Uso PHP: CALL sp_estado_presupuestos(?, ?, ?)   -- (id_usuario, año, mes)
 CREATE PROCEDURE sp_estado_presupuestos(
   IN p_id_usuario INT UNSIGNED,
   IN p_anio       SMALLINT,
@@ -326,9 +276,6 @@ BEGIN
   ORDER BY porcentaje DESC;
 END$$
 
--- Crea o actualiza (si ya existe para esa categoría y mes) un presupuesto.
--- Solo acepta categorías de gasto globales o propias del usuario. Devuelve `filas`.
--- Uso PHP: CALL sp_guardar_presupuesto(?, ?, ?, ?, ?)
 CREATE PROCEDURE sp_guardar_presupuesto(
   IN p_id_usuario   INT UNSIGNED,
   IN p_id_categoria INT UNSIGNED,
@@ -347,9 +294,6 @@ BEGIN
   SELECT ROW_COUNT() AS filas;
 END$$
 
--- Elimina un usuario (sus datos se borran en cascada). Nunca elimina administradores
--- ni al propio usuario que ejecuta la acción. Devuelve `filas`.
--- Uso PHP: CALL sp_eliminar_usuario(?, ?)   -- (id_a_eliminar, id_admin_actual)
 CREATE PROCEDURE sp_eliminar_usuario(
   IN p_id_usuario INT UNSIGNED,
   IN p_id_admin   INT UNSIGNED

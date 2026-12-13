@@ -1,13 +1,4 @@
 <?php
-/**
- * Internacionalización (Español / Inglés).
- *
- * El idioma elegido se guarda en $_SESSION['lang'], por lo que se mantiene
- * al navegar entre secciones. Si el usuario inició sesión, también se guarda
- * en su perfil (columna usuarios.idioma) para recordarlo en su próximo login.
- *
- * Para cambiar de idioma basta con añadir ?lang=es o ?lang=en a cualquier URL.
- */
 
 function current_lang(): string
 {
@@ -15,7 +6,6 @@ function current_lang(): string
     return in_array($lang, AVAILABLE_LANGS, true) ? $lang : DEFAULT_LANG;
 }
 
-/** Diccionario del idioma actual (se carga una sola vez por petición). */
 function translations(): array
 {
     static $cache = [];
@@ -26,11 +16,6 @@ function translations(): array
     return $cache[$lang];
 }
 
-/**
- * Traduce una clave. Admite reemplazos con {nombre}:
- *   t('dash.greeting', ['name' => 'Ana'])  =>  "Hola, Ana"
- * Si la clave no existe devuelve la propia clave (fácil de detectar).
- */
 function t(string $key, array $replace = [])
 {
     $value = translations()[$key] ?? $key;
@@ -42,7 +27,6 @@ function t(string $key, array $replace = [])
     return $value;
 }
 
-/** Procesa ?lang=xx: guarda el idioma y recarga la misma página sin el parámetro. */
 function handle_language_switch(): void
 {
     $requested = $_GET['lang'] ?? null;
