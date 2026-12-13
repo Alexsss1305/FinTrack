@@ -124,7 +124,7 @@ $hitos      = [3, 6, 9, 12];
                 <div class="scene-copy">
                     <p class="kicker"><?= e(t('land.move_kicker')) ?></p>
                     <h2><?= e(t('land.move_title')) ?></h2>
-                    <p class="muted"><?= e(t('land.move_text')) ?></p>
+                    <p class="muted"><?= e(t('land.move_text')) ?> <?= e(t('land.hover_hint')) ?></p>
                 </div>
                 <div class="track">
                     <div class="coin3d" aria-hidden="true">
@@ -132,17 +132,24 @@ $hitos      = [3, 6, 9, 12];
                         <span class="coin3d-face">$</span>
                     </div>
                     <div class="track-line"></div>
-                    <p class="track-meter"><?= e(t('land.distance')) ?>: <b data-distance>0</b> cm · <b data-angle>0</b>°</p>
                 </div>
             </div>
             <div class="split-bottom">
+                <!-- Al pasar el cursor (o enfocar con Tab) una tarjeta se amplía y muestra su lista de detalles -->
                 <ul class="strip">
                     <?php foreach ($modulos as $n => [$ico, $titulo, $texto]): ?>
-                        <li class="strip-card">
+                        <li class="strip-card" tabindex="0">
                             <span class="strip-num"><?= str_pad((string) ($n + 1), 2, '0', STR_PAD_LEFT) ?></span>
                             <span class="strip-icon"><?= icon($ico) ?></span>
                             <h3><?= e(t($titulo)) ?></h3>
                             <p><?= e(t($texto)) ?></p>
+                            <div class="strip-more">
+                                <ul>
+                                    <?php foreach (t($texto . '_list') as $punto): ?>
+                                        <li><?= icon('check', 'icon-sm') ?><?= e($punto) ?></li>
+                                    <?php endforeach; ?>
+                                </ul>
+                            </div>
                         </li>
                     <?php endforeach; ?>
                 </ul>
@@ -180,14 +187,41 @@ $hitos      = [3, 6, 9, 12];
                     <h2><?= e(t('land.portal_inside')) ?></h2>
                     <p class="muted"><?= e(t('land.portal_inside_text')) ?></p>
                 </div>
+                <!-- Vista previa del dashboard (datos de ejemplo). --g va de 0 a 1 y hace crecer barras y montos. -->
                 <div class="mini-dash">
                     <div class="kpi kpi-balance"><span><?= e(t('dash.balance')) ?></span><strong>$2,673.95</strong></div>
                     <div class="kpi kpi-income"><span><?= e(t('dash.month_income')) ?></span><strong>$1,216.20</strong></div>
                     <div class="kpi kpi-expense"><span><?= e(t('dash.month_expense')) ?></span><strong>$870.78</strong></div>
                     <div class="kpi kpi-savings"><span><?= e(t('dash.month_savings')) ?></span><strong>$80.00</strong></div>
-                    <div class="mini-bars">
-                        <?php foreach ([[62, 48], [70, 51], [66, 58], [74, 50], [80, 63], [58, 42]] as [$in, $out]): ?>
-                            <span><i class="bar-in" style="height: <?= $in ?>%"></i><i class="bar-out" style="height: <?= $out ?>%"></i></span>
+
+                    <div class="mini-card mini-chart">
+                        <div class="mini-head">
+                            <b><?= e(t('dash.chart_trend')) ?></b>
+                            <span class="mini-legend"><i class="bar-in"></i><?= e(t('chart.income')) ?> <i class="bar-out"></i><?= e(t('chart.expense')) ?></span>
+                        </div>
+                        <div class="mini-bars">
+                            <?php
+                            $barras = [[62, 48], [70, 51], [66, 58], [74, 50], [80, 63], [58, 42]];
+                            foreach ($barras as $n => [$in, $out]):
+                                $mesBarra = (int) date('n', strtotime('first day of -' . (5 - $n) . ' months')); ?>
+                                <span>
+                                    <span class="mini-pair"><i class="bar-in" style="height: <?= $in ?>%"></i><i class="bar-out" style="height: <?= $out ?>%"></i></span>
+                                    <small><?= e(t('months_short')[$mesBarra - 1]) ?></small>
+                                </span>
+                            <?php endforeach; ?>
+                        </div>
+                    </div>
+
+                    <div class="mini-card mini-budgets">
+                        <div class="mini-head"><b><?= e(t('dash.budgets')) ?></b></div>
+                        <?php foreach ([['food', 28, 'ok'], ['utilities', 93, 'warning'], ['entertainment', 100, 'over']] as [$cat, $pct, $estado]): ?>
+                            <div class="mini-budget">
+                                <div class="mini-budget-top">
+                                    <span><?= e(t('cat.' . $cat)) ?></span>
+                                    <span class="status status-<?= $estado ?>"><?= e(t('bud.status_' . $estado)) ?></span>
+                                </div>
+                                <div class="progress progress-<?= $estado ?>"><span style="--w: <?= $pct ?>%"></span></div>
+                            </div>
                         <?php endforeach; ?>
                     </div>
                 </div>

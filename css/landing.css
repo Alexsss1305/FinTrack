@@ -68,10 +68,12 @@ html.anim { scroll-behavior: auto; }   /* el scroll suave interfiere con las esc
     position: fixed; left: 0; top: 0; z-index: 45;
     width: 44px; height: 44px;
     display: none; pointer-events: none;
+    transform-origin: 0 0;   /* se escala desde la esquina para coincidir con su posición */
     will-change: transform, opacity;
     transition: opacity .3s ease;
 }
 .guide-coin .coin-face { width: 100%; height: 100%; font-size: .5em; }
+.piggy-coin { transform-box: fill-box; }
 html.anim .guide-coin { display: block; }
 .guide-coin.is-hidden { opacity: 0; }
 
@@ -140,8 +142,6 @@ html.anim .split-bottom { flex: 1 1 50%; display: flex; align-items: center; min
     position: absolute; left: 0; right: 0; bottom: 18px; height: 3px;
     background: repeating-linear-gradient(90deg, var(--line) 0 18px, transparent 18px 30px);
 }
-.track-meter { position: absolute; right: 0; top: 0; color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
-.track-meter b { color: var(--ink); }
 
 /* Moneda 3D: varias capas apiladas en Z dan el grosor del canto */
 .coin3d {
@@ -188,19 +188,43 @@ html.anim .strip { overflow: visible; padding-bottom: 0; will-change: transform;
 .strip-card h3 { font-size: 20px; font-weight: 800; }
 .strip-card p { color: var(--ink-2); }
 
+/* Al pasar el cursor (o con Tab) la tarjeta se amplía y despliega su lista */
+.strip { align-items: center; }
+.strip-card {
+    transition: transform .3s cubic-bezier(.2, .8, .2, 1), opacity .3s ease, border-color .3s ease, box-shadow .3s ease;
+    cursor: default;
+}
+.strip-more { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .35s cubic-bezier(.2, .8, .2, 1); }
+.strip-more > ul {
+    overflow: hidden; list-style: none; margin: 0; padding: 0;
+    display: flex; flex-direction: column; gap: 8px;
+}
+.strip-more li { display: flex; gap: 8px; align-items: flex-start; font-size: 14px; color: var(--ink-2); }
+.strip-more li:first-child { margin-top: 6px; padding-top: 12px; border-top: 1px solid var(--line-2); }
+.strip-more .icon { color: var(--accent-text); margin-top: 2px; }
+.strip-card:hover, .strip-card:focus-visible {
+    transform: scale(1.07);
+    border-color: var(--accent-line);
+    box-shadow: var(--shadow-lg);
+    position: relative; z-index: 2;
+}
+.strip-card:hover .strip-more, .strip-card:focus-visible .strip-more { grid-template-rows: 1fr; }
+.strip:hover .strip-card:not(:hover) { opacity: .55; }
+@media (hover: none) { .strip-more { grid-template-rows: 1fr; } }   /* táctil: lista siempre visible */
+
 /* 5. PORTAL ----------------------------------------------------------------- */
-.portal { display: grid; }
+.portal { display: grid; contain: layout paint; }
 .portal-outside, .portal-inside {
     display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 30px;
 }
 .portal-inside { margin-top: 60px; }
-.piggy { width: min(440px, 76vw); height: auto; transform-origin: 50% 23.5%; will-change: transform; }
+.piggy { width: min(440px, 76vw); height: auto; transform-origin: 50% 23.5%; will-change: transform; backface-visibility: hidden; }
 .portal-dark { display: none; }
 
 html.anim .portal-outside, html.anim .portal-inside {
     position: absolute; inset: 90px clamp(16px, 5vw, 64px) 40px; margin: 0;
 }
-html.anim .portal-inside { opacity: 0; visibility: hidden; }
+html.anim .portal-inside { opacity: 0; visibility: hidden; will-change: transform, opacity; }
 html.anim .portal-dark { display: block; position: absolute; inset: 0; background: #050607; opacity: 0; pointer-events: none; }
 
 .mini-dash {
@@ -215,16 +239,25 @@ html.anim .portal-dark { display: block; position: absolute; inset: 0; backgroun
 .mini-dash .kpi-income strong { color: var(--income-ink); }
 .mini-dash .kpi-expense strong { color: var(--expense-ink); }
 .mini-dash .kpi-savings strong { color: var(--savings-ink); }
-.mini-bars {
-    grid-column: 1 / -1; height: 150px;
-    display: flex; align-items: flex-end; justify-content: space-around; gap: 10px;
-    padding: 14px 10px 0; border-top: 1px solid var(--line-2);
+.mini-card { grid-column: span 2; padding: 14px 16px; border-radius: 14px; background: var(--surface-2); }
+.mini-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; font-size: 13.5px; }
+.mini-legend { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); }
+.mini-legend i { width: 9px; height: 9px; border-radius: 3px; margin-left: 6px; }
+.mini-bars { height: 130px; display: flex; justify-content: space-around; gap: 8px; }
+.mini-bars > span { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.mini-pair { flex: 1; width: 100%; display: flex; align-items: flex-end; justify-content: center; gap: 4px; }
+.mini-pair i {
+    width: min(16px, 40%); border-radius: 5px 5px 2px 2px;
+    transform: scaleY(var(--g, 1)); transform-origin: bottom;   /* crecen al entrar a la alcancía */
 }
-.mini-bars span { flex: 1; height: 100%; display: flex; align-items: flex-end; justify-content: center; gap: 5px; }
-.mini-bars i { width: min(22px, 40%); border-radius: 6px 6px 2px 2px; }
+.mini-bars small { font-size: 11px; color: var(--muted); text-transform: capitalize; }
 .bar-in { background: var(--income); }
 .bar-out { background: var(--expense); }
-
+.mini-budgets { display: flex; flex-direction: column; gap: 12px; }
+.mini-budgets .mini-head { margin-bottom: 0; }
+.mini-budget-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; font-size: 13.5px; font-weight: 600; }
+.mini-budget .status { font-size: 11.5px; }
+.mini-budget .progress > span { width: calc(var(--w) * var(--g, 1)); }
 /* 6. META: construcción progresiva + contador ------------------------------- */
 .goal { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(24px, 6vw, 90px); }
 .goal-stack { position: relative; height: 430px; width: 100%; max-width: 420px; justify-self: center; }
@@ -353,6 +386,17 @@ html.anim .stack-coin.detailed .stack-detail { opacity: 1; transform: translateY
 .integrantes { color: var(--ink-2); font-weight: 700; }
 
 /* 9. RESPONSIVE --------------------------------------------------------------- */
+/* Pantallas de poca altura (laptops pequeñas): la pantalla dividida se compacta para que todo quepa */
+@media (max-height: 780px) {
+    html.anim .scene-sticky { padding-top: 78px; padding-bottom: 16px; }
+    .split { gap: 14px; }
+    .split-top .scene-copy .muted { display: none; }
+    .track { height: 110px; }
+    .coin3d { --d: 80px; }
+    .coin3d-face { font-size: 36px; }
+    .strip-card { padding: 18px 20px; gap: 6px; }
+    .strip-card:hover, .strip-card:focus-visible { transform: scale(1.04); }
+}
 @media (max-width: 900px) {
     .land-nav { display: none; }
     .goal { grid-template-columns: 1fr; gap: 18px; align-content: center; }
@@ -362,7 +406,8 @@ html.anim .stack-coin.detailed .stack-detail { opacity: 1; transform: translateY
     .milestones { margin-top: 14px; gap: 6px; font-size: 14px; }
     .goal-info .muted { display: none; }
     .mini-dash { grid-template-columns: repeat(2, 1fr); }
-    .mini-bars { height: 100px; }
+    .mini-bars { height: 90px; }
+    .mini-budgets { display: none; }
 }
 @media (max-width: 600px) {
     .land-header { gap: 10px; }

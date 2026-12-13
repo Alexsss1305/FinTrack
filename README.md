@@ -158,9 +158,9 @@ Ocho mecánicas de scroll adaptadas a finanzas personales, con JavaScript nativo
 |---|---|---|---|
 | 1 | Letra-objeto | El punto de la "i" de *FinTrack* es una moneda | La "i" se dibuja con CSS (palo + moneda) |
 | 2 | Objeto guía | La moneda se despega del logo y baja por la orilla derecha | `y = 16 % + 68 % · progreso de la página`; balanceo `sin(t · 1.25) · 0.014` |
-| 3 | Pantalla dividida | Arriba una moneda 3D avanza por un riel; abajo pasan las tarjetas de los módulos | Tarjetas: `translateX(−p · ancho sobrante)` |
+| 3 | Pantalla dividida | Arriba una moneda 3D avanza por un riel; abajo pasan las tarjetas de los módulos (al pasar el cursor, una se amplía y muestra más detalles) | Tarjetas: `translateX(−p · ancho sobrante)` |
 | 4 | Giro realista | La moneda rueda sin resbalar | `ángulo = distancia / radio` |
-| 5 | Portal | La cámara entra por la ranura de la alcancía; a oscuras aparece el dashboard | Zoom `1 + p³ · 34`; cambio de escena en `p = 0.5` con la pantalla en negro |
+| 5 | Portal | La cámara entra por la ranura de la alcancía; a oscuras aparece el dashboard | Zoom `1 + p^2.2 · 13`; cambio de escena en `p = 0.48` con la pantalla en negro |
 | 6 | Construcción progresiva | Se apila una moneda por mes; las etiquetas van 3 capas detrás | `detalles = capas − 3` (se ponen al día al final) |
 | 7 | Contador | "Mes 1 de 12" hasta $3,000, con hitos en los meses 3, 6, 9 y 12 | `valor = round(1 + p · (N − 1))` |
 | 8 | Selector | Las categorías se iluminan y muestran su nombre; al hacer clic se abre un cajón con su detalle | Cajón con `grid-template-rows: 0fr → 1fr` |
