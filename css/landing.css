@@ -321,8 +321,8 @@ html.anim .stack-coin.detailed .stack-detail { opacity: 1; transform: translateY
 .drawer-card {
     position: relative; margin-top: 16px;
     padding: 28px 30px; border-radius: var(--radius);
-    background: var(--surface); border: 1px solid var(--line-2);
-    border-top: 4px solid var(--c, var(--accent));
+    background: var(--surface);
+    border: 1px solid color-mix(in srgb, var(--c, var(--accent)) 45%, var(--line-2));
     box-shadow: var(--shadow-lg);
     transform: translateY(-24px); opacity: 0;
     transition: transform .4s cubic-bezier(.2, .8, .2, 1), opacity .3s ease;
