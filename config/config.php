@@ -18,7 +18,7 @@ define('BASE_URL', '/FinTrack');          // ruta pública: http://localhost/Fin
 define('DEFAULT_LANG', 'es');             // idioma por defecto
 define('AVAILABLE_LANGS', ['es', 'en']);  // idiomas disponibles
 define('CURRENCY', '$');                  // USD / Balboa
-define('INTEGRANTES', 'Margel Pérez y Alexis González');  // se muestra en el pie de página
+define('INTEGRANTES', 'Margel Pérez, Alexis González y Diego Alvarez');  // se muestra en el pie de página
 
 // Muestra en el login el recuadro "Usuarios de prueba" (datos de database/datos_prueba.sql).
 // Cámbialo a false antes de publicar la aplicación en un servidor real.
