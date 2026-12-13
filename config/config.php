@@ -7,7 +7,12 @@ define('DB_NAME', 'fintrack');
 define('DB_PORT', 3306);
 
 define('APP_NAME', 'FinTrack');
-define('BASE_URL', '/FinTrack');
+$docRoot = realpath($_SERVER['DOCUMENT_ROOT'] ?? '');
+$appRoot = realpath(dirname(__DIR__));
+define('BASE_URL', $docRoot && $appRoot && stripos($appRoot, $docRoot) === 0
+    ? rtrim(str_replace('\\', '/', substr($appRoot, strlen($docRoot))), '/')
+    : '/FinTrack');
+unset($docRoot, $appRoot);
 define('DEFAULT_LANG', 'es');
 define('AVAILABLE_LANGS', ['es', 'en']);
 define('CURRENCY', '$');

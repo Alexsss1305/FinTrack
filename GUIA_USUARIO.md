@@ -3,7 +3,7 @@
 Esta guía explica qué puede hacer cada tipo de usuario en FinTrack y cómo hacerlo paso a paso.
 
 - **Dirección:** <http://localhost/FinTrack/> (con Apache y MySQL iniciados en XAMPP)
-- **Usuarios de prueba:** los crea `database/datos_prueba.sql` (sección 6)
+- **Usuarios de prueba:** vienen en `database/fintrack_phpmyadmin.sql` (sección 6)
 
 ---
 
@@ -170,7 +170,7 @@ El administrador tiene **todo lo del usuario** (sección 3) más el menú **Admi
 
 ## 6. Usuarios de prueba
 
-Se cargan importando `database/datos_prueba.sql` en phpMyAdmin (pestaña **Importar**).
+Ya vienen incluidos en `database/fintrack_phpmyadmin.sql`. Si se importó `fintrack.sql`, se cargan importando `database/datos_prueba.sql` en phpMyAdmin (pestaña **Importar**).
 
 | Usuario | Contraseña | Rol | Qué tiene |
 |---|---|---|---|

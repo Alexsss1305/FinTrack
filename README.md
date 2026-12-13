@@ -10,16 +10,21 @@ Aplicación web en **HTML5, CSS3, JavaScript nativo, PHP y MySQL/MariaDB** que c
 1. Copia la carpeta `FinTrack` dentro de `C:\xampp\htdocs\`.
 2. Abre el **XAMPP Control Panel** e inicia **Apache** y **MySQL**.
 3. Entra a **phpMyAdmin**: <http://localhost/phpmyadmin>.
-4. Pestaña **Importar**, selecciona `FinTrack/database/fintrack.sql` y pulsa **Continuar**.
-   El script crea la base de datos `fintrack`, las 7 tablas, los procedimientos almacenados,
-   las categorías predefinidas y el usuario administrador.
-5. (Opcional) Para tener datos de ejemplo, importa también `FinTrack/database/datos_prueba.sql`
-   de la misma forma. Crea los usuarios `demo`, `ana` y `carlos` (contraseña `Demo1234`).
-6. Abre la aplicación: <http://localhost/FinTrack/>
+4. Pestaña **Importar**, selecciona `FinTrack/database/fintrack_phpmyadmin.sql` y pulsa **Continuar**.
+   Es la base exportada desde phpMyAdmin: crea la base de datos `fintrack`, las 7 tablas,
+   los 8 procedimientos almacenados, las categorías predefinidas, el administrador y los
+   usuarios de prueba con sus datos.
+5. Abre la aplicación: <http://localhost/FinTrack/>
 
 | Usuario | Contraseña | Rol |
 |---|---|---|
 | `admin` | `adminX1473` | Administrador |
+| `demo` | `Demo1234` | Usuario con 6 meses de datos |
+| `ana` | `Demo1234` | Usuario con datos |
+| `carlos` | `Demo1234` | Usuario sin datos (cuenta nueva) |
+
+> Como alternativa, se puede importar `fintrack.sql` (base vacía con el administrador) y luego
+> `datos_prueba.sql` (usuarios de prueba). El resultado es el mismo.
 
 > Si tu MySQL usa otra contraseña, o la carpeta tiene otro nombre, edita `config/config.php`
 > (`DB_PASS`, `BASE_URL`).
@@ -80,6 +85,7 @@ FinTrack/
 │   └── header.php · sidebar.php · footer.php · guest_header.php · guest_footer.php · toasts.php
 ├── lang/                es.php · en.php (textos en español e inglés)
 ├── database/
+│   ├── fintrack_phpmyadmin.sql Export de phpMyAdmin: base completa con datos de prueba
 │   ├── fintrack.sql     Crea la base, las tablas, los procedimientos y el admin
 │   └── datos_prueba.sql Usuarios de ejemplo con 6 meses de movimientos
 ├── GUIA_USUARIO.md      Funcionalidades por tipo de usuario, paso a paso
@@ -185,6 +191,7 @@ Dentro de la aplicación, los montos del dashboard cuentan desde cero y las barr
 
 ## 8. Entrega
 
-1. En phpMyAdmin, selecciona la base `fintrack` → **Exportar** → **Rápido / SQL**. Guarda el archivo dentro de `database/`.
-2. Comprime la carpeta `FinTrack` en un `.zip`.
+1. La base exportada desde phpMyAdmin ya está en `database/fintrack_phpmyadmin.sql`
+   (estructura, datos, procedimientos almacenados y restricciones).
+2. Comprime la carpeta `FinTrack` en un `.zip` (o descárgalo de GitHub: **Code → Download ZIP**).
 3. Adjunta el enlace al video con la navegación de la aplicación.
