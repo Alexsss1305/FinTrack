@@ -81,20 +81,17 @@ FinTrack/
 │   ├── fintrack.sql     Crea la base, las tablas, los procedimientos y el admin
 │   ├── datos_prueba.sql Usuarios de ejemplo con 6 meses de movimientos
 │   └── cargar_datos.bat Carga la base con doble clic (MySQL de XAMPP)
-├── pruebas/
-│   ├── prueba_funcional.ps1  48 pruebas automáticas de punta a punta
-│   └── ejecutar_pruebas.bat  Las ejecuta con doble clic
 ├── GUIA_USUARIO.md      Funcionalidades por tipo de usuario, paso a paso
 └── README.md
 ```
 
-Las carpetas `config`, `includes`, `lang`, `database` y `pruebas` tienen un `.htaccess` con
+Las carpetas `config`, `includes`, `lang` y `database` tienen un `.htaccess` con
 `Require all denied`, así que no se pueden abrir desde el navegador.
 
 **¿Por qué las carpetas adicionales?** En los laboratorios cada página tenía todo su código. Aquí
 hay base de datos, sesiones y dos idiomas, así que la conexión, la seguridad y las partes comunes
 (cabecera, menú, pie) se escriben una sola vez en `config/` e `includes/` y cada vista las incluye
-con `require`. `database/` guarda los scripts SQL y `pruebas/` las pruebas automáticas.
+con `require`. `database/` guarda los scripts SQL.
 ---
 
 ## 4. Base de datos `fintrack`
@@ -185,17 +182,7 @@ Dentro de la aplicación, los montos del dashboard cuentan desde cero y las barr
 
 ---
 
-## 8. Pruebas
-
-Con Apache y MySQL iniciados y los datos de prueba cargados, haz doble clic en
-`pruebas/ejecutar_pruebas.bat` (o ejecuta `powershell -ExecutionPolicy Bypass -File pruebas\prueba_funcional.ps1`).
-
-Las 48 pruebas revisan: sintaxis de todos los PHP, páginas públicas, redirección al login sin sesión,
-carpetas internas bloqueadas (403), inicio de sesión, alta y baja de un gasto, protección CSRF,
-que un usuario no pueda tocar datos de otro, permisos del administrador, *Primeros pasos* y el cambio de idioma.
-
----
-## 9. Entrega
+## 8. Entrega
 
 1. En phpMyAdmin, selecciona la base `fintrack` → **Exportar** → **Rápido / SQL**. Guarda el archivo dentro de `database/`.
 2. Comprime la carpeta `FinTrack` en un `.zip`.
