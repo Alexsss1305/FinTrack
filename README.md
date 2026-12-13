@@ -28,16 +28,16 @@ Aplicación web en **HTML5, CSS3, JavaScript nativo, PHP y MySQL/MariaDB** que c
 
 | Requisito | Implementación |
 |---|---|
-| Login para acceder | `auth/login.php`, contraseñas con `password_hash()` y `password_verify()` |
+| Login para acceder | `vistas/login.php`, contraseñas con `password_hash()` y `password_verify()` |
 | No navegar ninguna sección sin sesión | Cada página privada incluye `includes/auth.php`, que redirige al login **en el servidor** |
-| Registro de nuevos usuarios | `auth/register.php`, que usa el procedimiento `sp_registrar_usuario` |
-| Perfil: actualizar datos excepto la llave primaria | `pages/perfil.php`: `id_usuario` (PK) y `username` en solo lectura; el `UPDATE` nunca los incluye |
+| Registro de nuevos usuarios | `vistas/registro.php`, que usa el procedimiento `sp_registrar_usuario` |
+| Perfil: actualizar datos excepto la llave primaria | `vistas/perfil.php`: `id_usuario` (PK) y `username` en solo lectura; el `UPDATE` nunca los incluye |
 | Mínimo 5 secciones en el menú | Dashboard, Ingresos, Gastos, Presupuestos, Ahorros, Categorías y Mi perfil |
 | Diseño consistente, limpio y atractivo | Estilo fintech: fondo grafito, acento #108C80 y tipografía Manrope; sidebar plegable, tarjetas, gráficos SVG y diseño responsive |
 | Cambio de idioma (Español + 1) | Español / Inglés (`lang/es.php`, `lang/en.php`); se mantiene al navegar |
 | Mostrar siempre el usuario con sesión | En la barra superior y en el sidebar de todas las páginas |
 | Usuario `admin` / `adminX1473` | Se crea en `fintrack.sql` (contraseña guardada en hash) |
-| Menú "Administrar usuarios" (listar y eliminar) | `admin/usuarios.php`, solo para el rol admin; el admin no puede eliminarse a sí mismo |
+| Menú "Administrar usuarios" (listar y eliminar) | `vistas/usuarios.php`, solo para el rol admin; el admin no puede eliminarse a sí mismo |
 | Base de datos con 2 o 3 tablas como mínimo | 7 tablas relacionadas con llaves foráneas |
 | *Opcional:* procedimientos almacenados | 8 procedimientos, invocados con `CALL` desde PHP (ver sección 5) |
 
@@ -45,33 +45,56 @@ Aplicación web en **HTML5, CSS3, JavaScript nativo, PHP y MySQL/MariaDB** que c
 
 ## 3. Estructura del proyecto
 
+Sigue la misma organización de los laboratorios y parciales del curso
+(`index.php` en la raíz, `css/`, `js/`, `img/` y las páginas en `vistas/`),
+más las carpetas que necesita una aplicación con base de datos.
+
 ```
 FinTrack/
-├── index.php                 Redirige al dashboard o al login
-├── config/
-│   ├── config.php            Constantes (BD, URL base, idioma por defecto)
-│   └── database.php          Conexión MySQLi
-├── includes/
-│   ├── bootstrap.php         Arranque: sesión segura, idioma, verificación CSRF
-│   ├── session.php           Funciones de autenticación (login, logout, current_user)
-│   ├── auth.php              PROTECCIÓN: se incluye al inicio de cada página privada
-│   ├── helpers.php           Consultas preparadas, escapado, formato, flash
-│   ├── i18n.php              Traducciones t('clave')
-│   ├── icons.php             Íconos SVG en línea
-│   ├── movimientos.php       Módulo CRUD compartido por Ingresos y Gastos
-│   ├── header.php / sidebar.php / footer.php / toasts.php
-│   └── guest_header.php / guest_footer.php   (login y registro)
-├── auth/        login.php · register.php · logout.php
-├── pages/       dashboard · ingresos · gastos · presupuestos · ahorros · categorias · perfil
-├── admin/       usuarios.php
-├── lang/        es.php · en.php
-├── assets/      css/styles.css · js/app.js · js/charts.js · img/favicon.svg · fonts/manrope-latin.woff2
-└── database/    fintrack.sql
+├── index.php            Página de inicio pública (landing animada con el scroll)
+├── css/
+│   ├── estilos.css      Estilos de toda la aplicación
+│   └── landing.css      Estilos de la página de inicio
+├── js/
+│   ├── app.js           Menú, notificaciones, confirmaciones, contadores y barras animadas
+│   ├── graficos.js      Gráficos SVG del dashboard (barras y dona)
+│   └── landing.js       Animaciones de la página de inicio
+├── img/                 favicon.svg
+├── fuentes/             manrope-latin.woff2 (tipografía local, funciona sin internet)
+├── vistas/              Páginas de la aplicación
+│   ├── login.php · registro.php · salir.php
+│   ├── dashboard.php · ingresos.php · gastos.php · presupuestos.php · ahorros.php
+│   ├── categorias.php · perfil.php
+│   └── usuarios.php     Administrar usuarios (solo rol admin)
+│
+│   ── Carpetas adicionales (no estaban en los laboratorios) ──
+├── config/              config.php (constantes) · database.php (conexión MySQLi)
+├── includes/            Partes de PHP compartidas por todas las vistas
+│   ├── bootstrap.php    Arranque: sesión segura, idioma, verificación CSRF
+│   ├── session.php      Funciones de autenticación
+│   ├── auth.php         PROTECCIÓN: se incluye al inicio de cada página privada
+│   ├── helpers.php      Consultas preparadas, escapado, formato, mensajes
+│   ├── i18n.php · icons.php · movimientos.php
+│   └── header.php · sidebar.php · footer.php · guest_header.php · guest_footer.php · toasts.php
+├── lang/                es.php · en.php (textos en español e inglés)
+├── database/
+│   ├── fintrack.sql     Crea la base, las tablas, los procedimientos y el admin
+│   ├── datos_prueba.sql Usuarios de ejemplo con 6 meses de movimientos
+│   └── cargar_datos.bat Carga la base con doble clic (MySQL de XAMPP)
+├── pruebas/
+│   ├── prueba_funcional.ps1  48 pruebas automáticas de punta a punta
+│   └── ejecutar_pruebas.bat  Las ejecuta con doble clic
+├── GUIA_USUARIO.md      Funcionalidades por tipo de usuario, paso a paso
+└── README.md
 ```
 
-Las carpetas `config`, `includes`, `lang` y `database` tienen un `.htaccess` con `Require all denied`,
-así que no se pueden abrir desde el navegador.
+Las carpetas `config`, `includes`, `lang`, `database` y `pruebas` tienen un `.htaccess` con
+`Require all denied`, así que no se pueden abrir desde el navegador.
 
+**¿Por qué las carpetas adicionales?** En los laboratorios cada página tenía todo su código. Aquí
+hay base de datos, sesiones y dos idiomas, así que la conexión, la seguridad y las partes comunes
+(cabecera, menú, pie) se escriben una sola vez en `config/` e `includes/` y cada vista las incluye
+con `require`. `database/` guarda los scripts SQL y `pruebas/` las pruebas automáticas.
 ---
 
 ## 4. Base de datos `fintrack`
@@ -110,14 +133,14 @@ $ok = $res[0]['filas'] > 0;   // 0 = la categoría no era válida para ese usuar
 
 | Procedimiento | Parámetros | Uso | Llamado desde |
 |---|---|---|---|
-| `sp_registrar_usuario` | username, nombre, email, hash, idioma | Alta de usuario | `auth/register.php` |
+| `sp_registrar_usuario` | username, nombre, email, hash, idioma | Alta de usuario | `vistas/registro.php` |
 | `sp_registrar_ingreso` | id_usuario, id_categoria, descripción, monto, fecha | Alta de ingreso (valida la categoría) | `includes/movimientos.php` |
 | `sp_registrar_gasto` | igual que el anterior | Alta de gasto (valida la categoría) | `includes/movimientos.php` |
-| `sp_registrar_aportacion` | id_usuario, id_meta, monto, fecha, nota | Aporte solo si la meta es del usuario | `pages/ahorros.php` |
-| `sp_resumen_financiero` | id_usuario, año, mes | Totales, saldo y totales del mes | `pages/dashboard.php` |
+| `sp_registrar_aportacion` | id_usuario, id_meta, monto, fecha, nota | Aporte solo si la meta es del usuario | `vistas/ahorros.php` |
+| `sp_resumen_financiero` | id_usuario, año, mes | Totales, saldo y totales del mes | `vistas/dashboard.php` |
 | `sp_estado_presupuestos` | id_usuario, año, mes | Límite, gastado, disponible y % por categoría | `dashboard.php`, `presupuestos.php` |
-| `sp_guardar_presupuesto` | id_usuario, id_categoria, año, mes, límite | Crea o actualiza un presupuesto | `pages/presupuestos.php` |
-| `sp_eliminar_usuario` | id_a_eliminar, id_admin | Borra al usuario si no es admin ni uno mismo | `admin/usuarios.php` |
+| `sp_guardar_presupuesto` | id_usuario, id_categoria, año, mes, límite | Crea o actualiza un presupuesto | `vistas/presupuestos.php` |
+| `sp_eliminar_usuario` | id_a_eliminar, id_admin | Borra al usuario si no es admin ni uno mismo | `vistas/usuarios.php` |
 
 **Saldo disponible** = ingresos − gastos − aportaciones a metas de ahorro.
 
@@ -125,9 +148,30 @@ $ok = $res[0]['filas'] > 0;   // 0 = la categoría no era válida para ese usuar
 
 ## 6. Diseño y recursos
 
-- **Tipografía Manrope:** se aloja en `assets/fonts/` y se carga con `@font-face` de CSS3, sin CDN, así que funciona sin internet. Su licencia es libre (SIL Open Font License 1.1).
+- **Tipografía Manrope:** se aloja en `fuentes/` y se carga con `@font-face` de CSS3, sin CDN, así que funciona sin internet. Su licencia es libre (SIL Open Font License 1.1).
 - **Colores:** el acento `#108C80` se usa en botones principales, elementos seleccionados e indicadores. En gráficos y enlaces se usa su variante clara `#17A597`, que se lee mejor sobre el fondo grafito y se distingue del naranja de gastos también con daltonismo.
 - **Barra lateral plegable:** el control junto al logo la contrae (solo íconos; el nombre de cada sección aparece al pasar el cursor) o la expande. El estado se recuerda en la cookie `ft_sidebar`.
+
+### Página de inicio animada (`index.php` + `js/landing.js`)
+
+Ocho mecánicas de scroll adaptadas a finanzas personales, con JavaScript nativo (sin librerías).
+`p` es el progreso de cada escena, de 0 a 1, según cuánto se ha recorrido con el scroll.
+
+| # | Mecánica | Adaptación en FinTrack | Cómo se calcula |
+|---|---|---|---|
+| 1 | Letra-objeto | El punto de la "i" de *FinTrack* es una moneda | La "i" se dibuja con CSS (palo + moneda) |
+| 2 | Objeto guía | La moneda se despega del logo y baja por la orilla derecha | `y = 16 % + 68 % · progreso de la página`; balanceo `sin(t · 1.25) · 0.014` |
+| 3 | Pantalla dividida | Arriba una moneda 3D avanza por un riel; abajo pasan las tarjetas de los módulos | Tarjetas: `translateX(−p · ancho sobrante)` |
+| 4 | Giro realista | La moneda rueda sin resbalar | `ángulo = distancia / radio` |
+| 5 | Portal | La cámara entra por la ranura de la alcancía; a oscuras aparece el dashboard | Zoom `1 + p³ · 34`; cambio de escena en `p = 0.5` con la pantalla en negro |
+| 6 | Construcción progresiva | Se apila una moneda por mes; las etiquetas van 3 capas detrás | `detalles = capas − 3` (se ponen al día al final) |
+| 7 | Contador | "Mes 1 de 12" hasta $3,000, con hitos en los meses 3, 6, 9 y 12 | `valor = round(1 + p · (N − 1))` |
+| 8 | Selector | Las categorías se iluminan y muestran su nombre; al hacer clic se abre un cajón con su detalle | Cajón con `grid-template-rows: 0fr → 1fr` |
+
+Con la opción del sistema *reducir movimiento*, o sin JavaScript, todo se muestra completo y sin animación.
+Dentro de la aplicación, los montos del dashboard cuentan desde cero y las barras de progreso crecen al cargar.
+
+---
 
 ## 7. Seguridad aplicada
 
@@ -141,7 +185,17 @@ $ok = $res[0]['filas'] > 0;   // 0 = la categoría no era válida para ese usuar
 
 ---
 
-## 8. Entrega
+## 8. Pruebas
+
+Con Apache y MySQL iniciados y los datos de prueba cargados, haz doble clic en
+`pruebas/ejecutar_pruebas.bat` (o ejecuta `powershell -ExecutionPolicy Bypass -File pruebas\prueba_funcional.ps1`).
+
+Las 48 pruebas revisan: sintaxis de todos los PHP, páginas públicas, redirección al login sin sesión,
+carpetas internas bloqueadas (403), inicio de sesión, alta y baja de un gasto, protección CSRF,
+que un usuario no pueda tocar datos de otro, permisos del administrador, *Primeros pasos* y el cambio de idioma.
+
+---
+## 9. Entrega
 
 1. En phpMyAdmin, selecciona la base `fintrack` → **Exportar** → **Rápido / SQL**. Guarda el archivo dentro de `database/`.
 2. Comprime la carpeta `FinTrack` en un `.zip`.
