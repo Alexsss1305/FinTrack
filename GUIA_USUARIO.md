@@ -170,7 +170,7 @@ El administrador tiene **todo lo del usuario** (sección 3) más el menú **Admi
 
 ## 6. Usuarios de prueba
 
-Se cargan con `database/datos_prueba.sql` (doble clic en `database/cargar_datos.bat`, opción 1).
+Se cargan importando `database/datos_prueba.sql` en phpMyAdmin (pestaña **Importar**).
 
 | Usuario | Contraseña | Rol | Qué tiene |
 |---|---|---|---|

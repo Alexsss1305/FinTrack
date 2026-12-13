@@ -13,7 +13,9 @@ Aplicación web en **HTML5, CSS3, JavaScript nativo, PHP y MySQL/MariaDB** que c
 4. Pestaña **Importar**, selecciona `FinTrack/database/fintrack.sql` y pulsa **Continuar**.
    El script crea la base de datos `fintrack`, las 7 tablas, los procedimientos almacenados,
    las categorías predefinidas y el usuario administrador.
-5. Abre la aplicación: <http://localhost/FinTrack/>
+5. (Opcional) Para tener datos de ejemplo, importa también `FinTrack/database/datos_prueba.sql`
+   de la misma forma. Crea los usuarios `demo`, `ana` y `carlos` (contraseña `Demo1234`).
+6. Abre la aplicación: <http://localhost/FinTrack/>
 
 | Usuario | Contraseña | Rol |
 |---|---|---|
@@ -79,8 +81,7 @@ FinTrack/
 ├── lang/                es.php · en.php (textos en español e inglés)
 ├── database/
 │   ├── fintrack.sql     Crea la base, las tablas, los procedimientos y el admin
-│   ├── datos_prueba.sql Usuarios de ejemplo con 6 meses de movimientos
-│   └── cargar_datos.bat Carga la base con doble clic (MySQL de XAMPP)
+│   └── datos_prueba.sql Usuarios de ejemplo con 6 meses de movimientos
 ├── GUIA_USUARIO.md      Funcionalidades por tipo de usuario, paso a paso
 └── README.md
 ```

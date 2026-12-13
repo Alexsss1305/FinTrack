@@ -1,2 +1,0 @@
-# Los .bat necesitan saltos de l?nea de Windows para funcionar con doble clic
-*.bat text eol=crlf
